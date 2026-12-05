@@ -36,7 +36,7 @@ nav.tabs{display:flex;gap:4px;overflow-x:auto;margin-left:auto}nav.tabs a{flex:n
 
 <style>
 .board{display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);aspect-ratio:1;width:100%;border-radius:6px;overflow:hidden;box-shadow:0 0 0 6px var(--wal),0 18px 40px rgba(0,0,0,.35);user-select:none;touch-action:manipulation}
-.sq{position:relative}.sq.l{background:var(--map)}.sq.d{background:var(--sqd)}.sq.lm::after{content:"";position:absolute;inset:0;background:rgba(205,210,60,.45)}.sq.sel::after{content:"";position:absolute;inset:0;background:rgba(20,85,30,.45)}
+.board{position:relative}.sq{position:relative}.sq.l{background:var(--map)}.sq.d{background:var(--sqd)}.sq.lm::after{content:"";position:absolute;inset:0;background:rgba(255,196,0,.55)}.sq.lm.to .pc{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(1.25)}}.arw{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}.arw line{stroke:rgba(230,110,0,.85);stroke-width:.17;stroke-linecap:round}.arw polygon{fill:rgba(230,110,0,.85)}.tab small{font-weight:500;color:var(--mut);margin-left:4px}.tab.on small{color:inherit;opacity:.8}.chk{font-size:15px;padding-left:20px;margin:0 0 10px}.sq.sel::after{content:"";position:absolute;inset:0;background:rgba(20,85,30,.45)}
 .sq.hint{box-shadow:inset 0 0 0 4px var(--acc)}.board.live .sq{cursor:pointer}
 .pc{position:absolute;inset:0;z-index:1;background-size:100% 100%;transition:transform .12s}.sq b{position:absolute;z-index:2;pointer-events:none}.sq b.dot{inset:36%;border-radius:50%;background:rgba(20,85,30,.5)}.sq b.cap{inset:0;border-radius:50%;box-shadow:inset 0 0 0 5px rgba(20,85,30,.5)}
 .sq s{position:absolute;z-index:2;font:700 10px "Public Sans",sans-serif;text-decoration:none;opacity:.85}.sq .rk{left:3px;top:2px}.sq .fl{right:3px;bottom:1px}.sq.l s{color:var(--sqd)}.sq.d s{color:var(--map)}
@@ -104,7 +104,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 #olist{display:grid;gap:8px;align-content:start}.ocard{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:4px;cursor:pointer;color:var(--ink);font:14px "Public Sans",sans-serif}.ocard b{font:700 18px "Zilla Slab",serif}.ocard span{color:var(--mut)}.ocard em{font-style:normal;font-size:12.5px;color:var(--mut)}.ocard.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
 #otrain{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;scroll-margin-top:80px}@media(max-width:1100px){#otrain{grid-template-columns:minmax(0,1fr)}}.obw{max-width:520px;width:100%;padding:6px;justify-self:center}
 .tabsr{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tab{min-height:38px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font:600 14px "Public Sans",sans-serif;cursor:pointer}.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tab:disabled{opacity:.4;cursor:not-allowed}
-#ocom{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--sqd);border-radius:10px;padding:12px 14px;min-height:76px;font-size:15.5px}.good{color:var(--good)}.bad{color:var(--acc)}
+#ocom{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--sqd);border-radius:10px;padding:12px 14px;min-height:76px;font-size:15.5px}.good{color:var(--good)}.bad{color:var(--acc)}b.warm{color:var(--warm)}
 #omoves{display:flex;flex-wrap:wrap;gap:2px 4px;align-items:center;margin:12px 0;font-size:14.5px}.mn{color:var(--mut);margin-left:6px}.mv{border:0;background:none;color:var(--ink);font:600 14.5px "Public Sans",sans-serif;padding:4px 6px;border-radius:6px;cursor:pointer}.mv.on{background:var(--map);color:var(--wal2)}.mv.hid{color:var(--mut)}
 .octl{display:flex;flex-wrap:wrap;gap:8px}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}.two ul{padding-left:18px;margin:4px 0;font-size:14.5px}
 </style>
@@ -113,9 +113,15 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <div class="olay"><div><label class="mut" style="font-size:13px;font-weight:600">Show <select id="ofilter"><option value="all">All openings</option><option value="w">White openings</option><option value="b">Black defenses</option></select></label><div id="olist" style="margin-top:10px"></div></div>
 <div id="otrain"><div class="obw"><div id="oboard"></div></div>
  <div><p class="kick" id="ovs"></p><h2 id="oname"></h2><p id="osum" style="margin-top:0"></p>
- <div class="tabsr" id="omode" role="group" aria-label="Mode"><button class="tab on" data-m="learn">Learn</button><button class="tab" data-m="drill">Drill</button></div>
- <div class="tabsr" id="olines"></div><div id="ocom" aria-live="polite"></div><div id="omoves"></div>
- <div class="octl"><button class="btn sm ghost" id="oprev" aria-label="Previous move">← Back</button><button class="btn sm ghost" id="onext" aria-label="Next move">Next →</button><button class="btn sm ghost" id="oreset">Restart line</button><a class="btn sm ghost" id="oyt" target="_blank" rel="noopener">Videos on this opening</a></div>
+ <div class="tabsr" id="omode" role="group" aria-label="Mode"><button class="tab on" data-m="learn">Learn</button><button class="tab" data-m="drill">Drill</button><button class="tab" data-m="play">Play vs engine</button><button class="tab" data-m="tac">Tactics</button><button class="tab" data-m="off">Off-book moves</button></div>
+ <div id="olearn"><div class="tabsr" id="olines"></div><div id="ocom" aria-live="polite"></div><div id="omoves"></div>
+ <div class="octl"><button class="btn sm ghost" id="oprev" aria-label="Previous move">← Back</button><button class="btn sm ghost" id="onext" aria-label="Next move">Next →</button><button class="btn sm ghost" id="oreset">Restart line</button><a class="btn sm ghost" id="oyt" target="_blank" rel="noopener">Videos on this opening</a></div></div>
+ <div id="oplay" hidden><div class="ctl" style="margin:10px 0 0"><label>Your rating <input type="number" id="pme" min="200" max="3000" style="width:100px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font-size:16px"></label><label>Engine strength <select id="pelo"></select></label><label>You play <select id="pcol"><option value="w">White</option><option value="b">Black</option></select></label></div>
+  <div class="msgbox" id="pstat" aria-live="polite"></div><div id="pres" class="lk" style="margin-bottom:10px"></div>
+  <div class="octl"><button class="btn sm" id="pnew">New game</button><button class="btn sm ghost" id="pback">Take back</button><button class="btn sm ghost" id="presign">Resign</button></div>
+  <p class="mut" style="font-size:13.5px">The engine plays the book moves of this opening most of the time, then plays at the chosen strength. Low settings make human-style mistakes, so punish them. Strength levels are approximate.</p></div>
+ <div id="ox" hidden><div id="oxhead"></div><div class="tabsr" id="oxlist"></div><div class="msgbox" id="oxmsg" aria-live="polite"></div>
+  <div class="octl" id="oxafter" hidden><button class="btn sm ghost" id="oxretry">Try again</button><button class="btn sm" id="oxnext">Next position</button><button class="btn sm ghost" id="oxplay">Play on from here vs engine</button></div></div>
  <div class="two"><div><h4>Key ideas</h4><ul id="oideas"></ul></div><div><h4>Common mistakes</h4><ul id="omist"></ul></div></div></div></div></div>
 </div></div></section>
 
@@ -2045,9 +2051,10 @@ function Board(el,onMove){
   el.classList.add('board');
   b.render=()=>{const pos=b.game.board();let h='';
     for(let r=0;r<8;r++)for(let c=0;c<8;c++){const rr=b.orient==='w'?r:7-r,cc=b.orient==='w'?c:7-c,sq='abcdefgh'[cc]+(8-rr),p=pos[rr][cc];
-      let cls='sq '+((rr+cc)%2?'d':'l');if(b.last&&(sq===b.last.from||sq===b.last.to))cls+=' lm';if(sq===b.sel)cls+=' sel';if(sq===b.hint)cls+=' hint';
+      let cls='sq '+((rr+cc)%2?'d':'l');if(b.last&&(sq===b.last.from||sq===b.last.to))cls+=' lm'+(sq===b.last.to?' to':'');if(sq===b.sel)cls+=' sel';if(sq===b.hint)cls+=' hint';
       const t=b.targets.includes(sq);
       h+=`<div class="${cls}" data-sq="${sq}">${p?`<i class="pc pc-${p.color}${p.type}"></i>`:''}${t?`<b class="${p?'cap':'dot'}"></b>`:''}${c===0?`<s class="rk">${8-rr}</s>`:''}${r===7?`<s class="fl">${'abcdefgh'[cc]}</s>`:''}</div>`}
+    if(b.arrow){const xy=sq=>{let f='abcdefgh'.indexOf(sq[0]),r=8-+sq[1];if(b.orient==='b'){f=7-f;r=7-r}return [f+.5,r+.5]};const [x1,y1]=xy(b.arrow.slice(0,2)),[x2,y2]=xy(b.arrow.slice(2,4)),d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;h+=`<svg class="arw" viewBox="0 0 8 8"><line x1="${x1}" y1="${y1}" x2="${x2-ux*.38}" y2="${y2-uy*.38}"/><polygon points="${x2},${y2} ${x2-ux*.45-uy*.22},${y2-uy*.45+ux*.22} ${x2-ux*.45+uy*.22},${y2-uy*.45-ux*.22}"/></svg>`}
     el.innerHTML=h;el.classList.toggle('live',b.interactive)};
   el.addEventListener('click',e=>{if(!b.interactive)return;const s=e.target.closest('.sq');if(!s)return;const sq=s.dataset.sq,p=b.game.get(sq);
     if(b.sel&&b.targets.includes(sq)){const from=b.sel;b.sel=null;b.targets=[];const mv=b.game.move({from,to:sq,promotion:'q'});if(mv){b.last=mv;b.hint=null;b.render();onMove&&onMove(mv)}else b.render();return}
@@ -2273,13 +2280,13 @@ const parseLine=m=>{const out=[];m.replace(/\{([^}]*)\}|(\S+)/g,(_,c,s)=>{if(c!=
 function renderOpList(){const f=$('#ofilter').value;$('#olist').innerHTML=OPENINGS.filter(o=>f==='all'||o.side===f).map(o=>{const dl=o.lines.filter(l=>!l.learn),m=mast[o.id]||{},p=dl.filter((l,i)=>m[o.lines.indexOf(l)]===0).length;
   return `<button class="ocard${o.id===OT.op?' on':''}" data-o="${o.id}"><b>${esc(o.name)}</b><span>${esc(o.vs)} · ${esc(o.lvl)}</span><span class="bar"><i style="width:${p/dl.length*100}%"></i></span><em>${p}/${dl.length} lines mastered</em></button>`}).join('');
   $$('#olist [data-o]').forEach(b=>b.addEventListener('click',()=>{OT.op=b.dataset.o;OT.li=0;loadLine();renderOpList();$('#otrain').scrollIntoView({behavior:'smooth',block:'start'})}))}
-function loadLine(){OT.gen++;const o=OPN(OT.op);const l=o.lines[OT.li];if(l.learn&&OT.mode==='drill')OT.mode='learn';OT.toks=parseLine(l.m);OT.ply=0;OT.mist=0;OT.wrong=0;ob.orient=o.side;ob.game=new Chess();ob.last=null;ob.hint=null;ob.sel=null;ob.targets=[];
+function loadLine(){OT.gen++;ENG.stop();ob.arrow=null;const o=OPN(OT.op);const l=o.lines[OT.li];if(l.learn&&OT.mode==='drill')OT.mode='learn';const ex=['play','tac','off'].includes(OT.mode);$('#olearn').hidden=ex;$('#oplay').hidden=OT.mode!=='play';$('#ox').hidden=!(OT.mode==='tac'||OT.mode==='off');OT.toks=parseLine(l.m);OT.ply=0;OT.mist=0;OT.wrong=0;ob.orient=o.side;ob.game=new Chess();ob.last=null;ob.hint=null;ob.sel=null;ob.targets=[];
   $('#oname').textContent=o.name;$('#osum').textContent=o.sum;$('#ovs').textContent=o.vs;
   $('#olines').innerHTML=o.lines.map((x,i)=>`<button class="tab${i===OT.li?' on':''}" data-l="${i}">${esc(x.n)}</button>`).join('');
   $$('#olines [data-l]').forEach(b=>b.addEventListener('click',()=>{OT.li=+b.dataset.l;loadLine()}));
   $('#oideas').innerHTML=o.ideas.map(x=>`<li>${esc(x)}</li>`).join('');$('#omist').innerHTML=o.mistakes.map(x=>`<li>${esc(x)}</li>`).join('');$('#oyt').href=YT(o.yt);
   $$('#omode button').forEach(b=>{b.classList.toggle('on',b.dataset.m===OT.mode);b.disabled=b.dataset.m==='drill'&&!!l.learn});
-  if(OT.mode==='drill')autoPlay();else showLearn()}
+  if(OT.mode==='play'){playSetup();return}if(ex){oxList();return}if(OT.mode==='drill')autoPlay();else showLearn()}
 function moveList(){$('#omoves').innerHTML=OT.toks.map((t,i)=>`${i%2===0?`<span class="mn">${i/2+1}.</span>`:''}<button class="mv${i===OT.ply-1?' on':''}${OT.mode==='drill'&&i>=OT.ply?' hid':''}" data-p="${i+1}">${OT.mode==='drill'&&i>=OT.ply?'?':esc(t.san)}</button>`).join('');
   if(OT.mode==='learn')$$('#omoves [data-p]').forEach(b=>b.addEventListener('click',()=>goPly(+b.dataset.p)))}
 function goPly(p){OT.ply=Math.max(0,Math.min(OT.toks.length,p));const g=new Chess();let last=null;for(let i=0;i<OT.ply;i++)last=g.move(OT.toks[i].san);ob.game=g;ob.last=last;showLearn()}
@@ -2289,7 +2296,7 @@ function autoPlay(){const o=OPN(OT.op);ob.interactive=false;ob.render();moveList
     $('#ocom').innerHTML=OT.mist===0?`<b class="good">Perfect. Line mastered.</b> Do it again tomorrow to lock it in, or pick the next line.`:`<b>Line complete with ${OT.mist} mistake${OT.mist>1?'s':''}.</b> Run it again until it's perfect. Press Restart.`;return}
   if(ob.game.turn()!==o.side){const gen=OT.gen;setTimeout(()=>{if(gen!==OT.gen)return;const t=OT.toks[OT.ply];ob.last=ob.game.move(t.san);OT.ply++;if(t.c)$('#ocom').innerHTML=`<span class="mut">Opponent:</span> <b>${esc(t.san)}</b> ${esc(t.c)}`;autoPlay()},450);return}
   ob.interactive=true;ob.render();if(OT.ply===0)$('#ocom').innerHTML=`<b>Your move.</b> Play the book move for ${o.side==='w'?'White':'Black'}. Tap a piece, then a square.`}
-function drillMove(mv){if(OT.mode!=='drill')return;const exp=OT.toks[OT.ply];
+function drillMove(mv){if(OT.mode==='play'){playMove(mv);return}if(OT.mode==='tac'||OT.mode==='off'){judgeMove(mv);return}if(OT.mode!=='drill')return;const exp=OT.toks[OT.ply];
   if(mv.san.replace(/[+#]/g,'')===exp.san.replace(/[+#]/g,'')){OT.ply++;OT.wrong=0;$('#ocom').innerHTML=`<b class="good">✓ ${esc(mv.san)}</b> ${esc(exp.c||'')}`;autoPlay()}
   else{ob.game.undo();ob.last=null;OT.mist++;OT.wrong++;if(OT.wrong>=2){const v=ob.game.moves({verbose:true}).find(x=>x.san===exp.san);if(v)ob.hint=v.from}
     ob.render();$('#ocom').innerHTML=`<b class="bad">${esc(mv.san)} isn't the move here.</b> ${OT.wrong>=2?'Hint: the highlighted piece moves.':'Think about the plan, then try again.'}`}}
@@ -2339,37 +2346,37 @@ function renderLib(){const t=REP?REP.tier:1,cur=+($('#ltier').value||grp(t));con
 $('#ltier').addEventListener('change',renderLib);
 
 /* ---------- engine (Stockfish in a worker) ---------- */
-const ENG={w:null,jobs:[],cur:null,ok:null};
+const ENG={w:null,jobs:[],cur:null,ok:null};ENG.stop=()=>{if(ENG.cur&&ENG.w)ENG.w.postMessage('stop')};
 function eng(){if(ENG.w||ENG.ok===false)return ENG.w;try{ENG.w=new Worker('stockfish.js');ENG.w.onmessage=e=>onEng(String(e.data));ENG.w.onerror=()=>{ENG.ok=false;ENG.w=null;if(ENG.cur){ENG.cur.rej('engine');ENG.cur=null}ENG.jobs.splice(0).forEach(j=>j.rej('engine'))};ENG.w.postMessage('uci');ENG.w.postMessage('isready')}catch(e){ENG.ok=false;ENG.w=null}return ENG.w}
-function onEng(l){const c=ENG.cur;if(!c)return;if(l.startsWith('info')&&l.includes(' score ')&&l.includes(' pv ')){const m=l.match(/score (cp|mate) (-?\d+)/);if(m){c.cp=m[1]==='cp'?+m[2]:(+m[2]>0?10000-+m[2]:-10000-+m[2]);c.mate=m[1]==='mate'?+m[2]:null;c.pv=l.split(' pv ')[1].trim().split(' ')}}
-  if(l.startsWith('bestmove')){ENG.ok=true;ENG.cur=null;c.res({best:l.split(' ')[1],cp:c.cp??0,mate:c.mate,pv:c.pv||[]});pump()}}
-function pump(){if(ENG.cur||!ENG.jobs.length)return;const w=eng();if(!w){ENG.jobs.splice(0).forEach(j=>j.rej('engine'));return}ENG.cur=ENG.jobs.shift();w.postMessage('position fen '+ENG.cur.fen);w.postMessage('go '+ENG.cur.go)}
-const analyse=(fen,go='depth 12')=>new Promise((res,rej)=>{const g=new Chess(fen);if(g.game_over()){res({best:null,cp:g.in_checkmate()?-10000:0,mate:g.in_checkmate()?0:null,pv:[]});return}ENG.jobs.push({fen,go,res,rej});pump()});
+function onEng(l){const c=ENG.cur;if(!c)return;if(l.startsWith('info')&&l.includes(' score ')&&l.includes(' pv ')){const m=l.match(/score (cp|mate) (-?\d+)/),k=+((l.match(/ multipv (\d+)/)||[0,1])[1]);if(m){const cp=m[1]==='cp'?+m[2]:(+m[2]>0?10000-+m[2]:-10000-+m[2]),pv=l.split(' pv ')[1].trim().split(' ');(c.lines=c.lines||[])[k-1]={cp,pv};if(k===1){c.cp=cp;c.mate=m[1]==='mate'?+m[2]:null;c.pv=pv}}}
+  if(l.startsWith('bestmove')){ENG.ok=true;ENG.cur=null;c.res({best:l.split(' ')[1],cp:c.cp??0,mate:c.mate,pv:c.pv||[],lines:(c.lines||[]).filter(Boolean)});pump()}}
+function pump(){if(ENG.cur||!ENG.jobs.length)return;const w=eng();if(!w){ENG.jobs.splice(0).forEach(j=>j.rej('engine'));return}ENG.cur=ENG.jobs.shift();const o=ENG.cur.o||{};w.postMessage('setoption name MultiPV value '+(o.multipv||1));w.postMessage('setoption name Skill Level value '+(o.skill??20));w.postMessage('position fen '+ENG.cur.fen);w.postMessage('go '+ENG.cur.go+(o.searchmoves?' searchmoves '+o.searchmoves:''))}
+const analyse=(fen,go='depth 12',o)=>new Promise((res,rej)=>{const g=new Chess(fen);if(g.game_over()){res({best:null,cp:g.in_checkmate()?-10000:0,mate:g.in_checkmate()?0:null,pv:[],lines:[]});return}ENG.jobs.push({fen,go,o,res,rej});pump()});
 const U=u=>({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||undefined});const uciOf=m=>m.from+m.to+(m.promotion||'');
 const fmtEv=cp=>Math.abs(cp)>=9000?(cp>0?'mate soon':'getting mated'):(cp>0?'+':'')+(cp/100).toFixed(1);
 function pvSan(fen,pv,n=5){const g=new Chess(fen),o=[];for(const u of pv.slice(0,n)){const m=g.move(U(u));if(!m)break;o.push(m.san)}return o.join(' ')}
 
 /* ---------- puzzles ---------- */
 const TN={mix:'Mixed (all themes)',hangingPiece:'Hanging pieces',fork:'Forks',pin:'Pins',skewer:'Skewers',discoveredAttack:'Discovered attacks',mateIn1:'Mate in 1',mateIn2:'Mate in 2',mateIn3:'Mate in 3',backRankMate:'Back-rank mates',smotheredMate:'Smothered mates',trappedPiece:'Trapped pieces',deflection:'Deflection',attraction:'Attraction',sacrifice:'Sacrifices',defensiveMove:'Defensive moves',kingsideAttack:'Kingside attacks',middlegame:'Middlegame',endgame:'Endgame',rookEndgame:'Rook endgames',pawnEndgame:'Pawn endgames',opening:'Opening traps',advancedPawn:'Advanced pawns',quietMove:'Quiet moves',long:'Long puzzles (calculation)',intermezzo:'In-between moves',xRayAttack:'X-ray attacks',zugzwang:'Zugzwang',clearance:'Clearance',crushing:'Crushing blows'};
-const DF={easiest:-600,easier:-300,normal:0,harder:300};
+const DF={easiest:-600,easier:-300,normal:0,harder:300};const ANG={};
 const PZ=Object.assign({theme:'mix',diff:'easiest',live:true},{rating:store.get('pzr',0)||((REP&&REP.rate?REP.rate.adj:800)+150)});
 const TS=store.get('pzthemes',{}),seen=new Set(store.get('pzseen',[]));const pzStats=store.get('pzstats',{a:0,s:0,streak:0,best:0});
 const pb=Board($('#pboard'),pzMove);
 $('#ptheme').innerHTML=Object.entries(TN).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('');
-async function fetchLive(){const q=new URLSearchParams({difficulty:PZ.diff});if(PZ.theme!=='mix')q.set('angle',PZ.theme);const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),7000);
-  const r=await fetch('https://lichess.org/api/puzzle/next?'+q,{headers:{Accept:'application/json'},signal:ctl.signal});clearTimeout(to);if(!r.ok)throw new Error('http');const j=await r.json();
+async function fetchLive(){const angles=PZ.theme==='mix'?['']:(ANG[PZ.theme]||[PZ.theme]).concat(ANG[PZ.theme]?['opening']:[]);let r;for(const a of angles){const q=new URLSearchParams({difficulty:PZ.diff});if(a)q.set('angle',a);const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),7000);
+  r=await fetch('https://lichess.org/api/puzzle/next?'+q,{headers:{Accept:'application/json'},signal:ctl.signal});clearTimeout(to);if(r.ok)break;if(r.status===429){PZ.retry=Date.now()+90000;throw new Error('rate')}}if(!r.ok)throw new Error('http');const j=await r.json();
   const c=new Chess();if(!c.load_pgn(j.game.pgn))throw new Error('pgn');const h=c.history({verbose:true}),L=h[h.length-1];c.undo();return {id:j.puzzle.id,f:c.fen(),l:uciOf(L),s:j.puzzle.solution,r:j.puzzle.rating,t:j.puzzle.themes.join(' '),live:1}}
 function fromBundle(){const target=PZ.rating+DF[PZ.diff];let pool=PUZZLES.filter(p=>PZ.theme==='mix'||p.t.split(' ').includes(PZ.theme));if(!pool.length)pool=PUZZLES;const un=pool.filter(p=>!seen.has(p.id));if(un.length)pool=un;
   pool=pool.slice().sort((a,b)=>Math.abs(a.r-target)-Math.abs(b.r-target)).slice(0,10);return pool[Math.floor(Math.random()*pool.length)]}
-async function nextPuzzle(){$('#pmsg').innerHTML='Loading a puzzle…';$('#psol').hidden=true;let p=null;if(PZ.live){try{p=await fetchLive()}catch(e){PZ.live=false}}if(!p)p=fromBundle();
-  PZ.cur=p;PZ.i=0;PZ.failed=false;PZ.done=false;pb.game=new Chess(p.f);pb.orient=pb.game.turn()==='w'?'b':'w';pb.last=null;pb.hint=null;pb.interactive=false;pb.render();
+async function nextPuzzle(){$('#pmsg').innerHTML='Loading a puzzle…';$('#psol').hidden=true;let p=null;if(PZ.live&&!(PZ.retry>Date.now())){try{p=await fetchLive()}catch(e){if(e instanceof TypeError)PZ.live=false}}if(!p)p=fromBundle();
+  PZ.cur=p;PZ.i=0;PZ.failed=false;PZ.done=false;pb.arrow=null;pb.game=new Chess(p.f);pb.orient=pb.game.turn()==='w'?'b':'w';pb.last=null;pb.hint=null;pb.interactive=false;pb.render();
   $('#pinfo').innerHTML=`Puzzle rating <b>${p.r}</b> · ${p.live?'live from Lichess':'from the built-in set'}`;
-  setTimeout(()=>{if(PZ.cur!==p)return;pb.last=pb.game.move(U(p.l));pb.interactive=true;pb.render();$('#pmsg').innerHTML=`<b>Find the best move for ${pb.game.turn()==='w'?'White':'Black'}.</b> Checks, captures, threats first.`},550)}
-function pzMove(mv){const p=PZ.cur;if(!p||PZ.done)return;const exp=p.s[PZ.i];const same=mv.from+mv.to===exp.slice(0,4);const mate=pb.game.in_checkmate();
+  $('#pmsg').innerHTML='Watch your opponent\'s move…';setTimeout(()=>{if(PZ.cur!==p)return;PZ.opp=pb.game.move(U(p.l));pb.last=PZ.opp;pb.arrow=p.l;pb.interactive=true;pb.render();PZ.oppTxt=`Your opponent just played <b>${esc(PZ.opp.san)}</b> (arrow).`;$('#pmsg').innerHTML=`${PZ.oppTxt} <b>Find the best move for ${pb.game.turn()==='w'?'White':'Black'}.</b> What does their move threaten or allow?`},900)}
+function pzMove(mv){const p=PZ.cur;if(!p||PZ.done)return;pb.arrow=null;const exp=p.s[PZ.i];const same=mv.from+mv.to===exp.slice(0,4);const mate=pb.game.in_checkmate();
   if(same&&mv.promotion!==exp[4]&&exp[4]){pb.game.undo();pb.last=pb.game.move(U(exp));pb.render()}
   if(same||mate){PZ.i++;if(PZ.i>=p.s.length||mate){pzEnd(true);return}pb.interactive=false;$('#pmsg').innerHTML='<b class="good">✓ Good move.</b> Keep going…';
-    setTimeout(()=>{pb.last=pb.game.move(U(p.s[PZ.i]));PZ.i++;pb.interactive=true;pb.render();$('#pmsg').innerHTML='<b>Your move again.</b> Finish it.'},450)}
-  else{pb.game.undo();pb.last=null;pb.render();if(!PZ.failed){PZ.failed=true;pzScore(false)}$('#pmsg').innerHTML=`<b class="bad">${esc(mv.san)} doesn't work.</b> Look again: what does the opponent's last move allow? Try another move, or show the solution.`}}
+    setTimeout(()=>{const om=pb.game.move(U(p.s[PZ.i]));pb.last=om;PZ.opp=om;pb.arrow=p.s[PZ.i];PZ.i++;pb.interactive=true;pb.render();PZ.oppTxt=`They answered <b>${esc(om.san)}</b>.`;$('#pmsg').innerHTML=`<b class="good">✓ Good.</b> ${PZ.oppTxt} Your move again. Finish it.`},650)}
+  else{pb.game.undo();pb.last=PZ.opp;pb.arrow=uciOf(PZ.opp);pb.render();if(!PZ.failed){PZ.failed=true;pzScore(false)}$('#pmsg').innerHTML=`<b class="bad">${esc(mv.san)} doesn't work.</b> ${PZ.oppTxt||''} Look again: what does that move allow? Try another move, or show the solution.`}}
 function pzScore(ok){const p=PZ.cur,exp=1/(1+10**((p.r-PZ.rating)/400));PZ.rating=Math.round(PZ.rating+24*((ok?1:0)-exp));store.set('pzr',PZ.rating);
   pzStats.a++;if(ok){pzStats.s++;pzStats.streak++;pzStats.best=Math.max(pzStats.best,pzStats.streak)}else pzStats.streak=0;store.set('pzstats',pzStats);
   p.t.split(' ').filter(t=>TN[t]).forEach(t=>{const x=TS[t]=TS[t]||{a:0,s:0};x.a++;if(ok)x.s++});store.set('pzthemes',TS);seen.add(p.id);store.set('pzseen',[...seen].slice(-800));pzSide()}
@@ -2408,7 +2415,7 @@ const ENDS=[
 const ES={cur:'kqk',busy:false};const ebd=Board($('#gboard'),egMove);
 function egList(){$('#glist').innerHTML=ENDS.map(e=>`<button class="ocard${e.id===ES.cur?' on':''}" data-g="${e.id}"><b>${esc(e.n)}</b><span>${esc(e.lvl)} · ${{mate:'checkmate',win:'win',hold:'draw',catch:'stop the pawn'}[e.goal]} as ${e.side==='w'?'White':'Black'}</span><em>${store.get('eg_'+e.id,0)?'✓ passed':'not passed yet'}</em></button>`).join('');
   $$('#glist [data-g]').forEach(b=>b.addEventListener('click',()=>{ES.cur=b.dataset.g;egLoad();$('#gtrain').scrollIntoView({behavior:'smooth',block:'start'})}))}
-function egLoad(){const e=ENDS.find(x=>x.id===ES.cur);ES.e=e;ES.moves=0;ES.over=false;ES.gen=(ES.gen||0)+1;ebd.game=new Chess(e.fen);ebd.orient=e.side;ebd.last=null;ebd.hint=null;
+function egLoad(){ENG.stop();const e=ENDS.find(x=>x.id===ES.cur);ES.e=e;ES.moves=0;ES.over=false;ES.evalPov=null;$('#gstat').textContent='';ES.gen=(ES.gen||0)+1;ebd.game=new Chess(e.fen);ebd.orient=e.side;ebd.last=null;ebd.hint=null;
   $('#gname').textContent=e.n;$('#ghow').innerHTML=e.how.map(x=>`<li>${esc(x)}</li>`).join('');$('#glink').href='https://lichess.org/analysis/standard/'+e.fen.replace(/ /g,'_');
   $('#gmsg').innerHTML=`<b>Goal:</b> ${{mate:'deliver checkmate',win:'win: promote and keep it, or mate',hold:'hold the draw for 20 moves',catch:'catch the pawn'}[e.goal]}. You play ${e.side==='w'?'White':'Black'} against the engine.`;
   egList();egTurn()}
@@ -2474,6 +2481,147 @@ function sesStart(day){SES={day,i:0,t:Date.now()};store.set('session',SES);sesRe
 $('#sesnext').addEventListener('click',()=>{const wk='chk_'+(PL.week||1),chk=store.get(wk,{});chk[SES.day+'_'+SES.i]=true;store.set(wk,chk);SES.i++;SES.t=Date.now();const bl=sesBlocks();
   if(SES.i>=bl.length){SES=null;store.set('session',null);sesRender();$('#sesdone').hidden=false;setTimeout(()=>$('#sesdone').hidden=true,6000);location.hash='plan';renderPlan();return}store.set('session',SES);sesRender();const b=bl[SES.i];if(b.go)goTo(b.go[0],b.go[1])});
 $('#sesend').addEventListener('click',()=>{SES=null;store.set('session',null);sesRender()});
+
+/* Extra opening training: tactics by level + off-book "thinking" scenarios.
+   m = moves to reach the position (user to move). rec = a recommended move (engine-checked).
+   lv: 0 = under 1000, 1 = 1000-1400, 2 = 1400+ */
+const OPX={
+london:{tag:'London_System',
+ tac:[
+  {n:'The queen walks into your bishop',lv:0,m:'d4 d5 Bf4 Qd6',rec:'Bxd6',why:'Black\'s queen stepped onto your bishop\'s diagonal. Bxd6 wins the queen for a bishop. Always ask: what is undefended or can be captured?'},
+  {n:'A free pawn on g5',lv:0,m:'d4 d5 Bf4 g5',rec:'Bxg5',why:'...g5 attacks your bishop but the pawn is unprotected. Count attackers and defenders before you retreat.'},
+  {n:'Englund trap: don\'t play Bf4 here',lv:1,m:'d4 e5 dxe5 Nc6 Nf3 Qe7',rec:'Nc3',why:'The natural Bf4?? loses to ...Qb4+ hitting your bishop and b2 at once. Nc3 develops, blocks that check and keeps the extra pawn. Before every move, look for checks your opponent gets.'},
+  {n:'Meet ...Qb6 by offering the trade',lv:1,m:'d4 d5 Bf4 c5 e3 Nc6 c3 Qb6',rec:'Qb3',why:'b2 is attacked. Qb3 defends it and offers a queen trade that improves your a1 rook.'}],
+ off:[
+  {n:'1...d5 2.Bf4 f5 (they push the f-pawn)',m:'d4 d5 Bf4 f5',rec:'e3',why:'...f5 weakens e5 and e6 and opens Black\'s king a little. Don\'t panic: keep your setup (e3, Nf3, Bd3) and aim a knight at the hole on e5.'},
+  {n:'2...Nc6 (knight blocks the c-pawn)',m:'d4 d5 Bf4 Nc6',rec:'e3',why:'The knight blocks Black\'s c-pawn, so Black has less central play. Develop normally, and watch for ...Nb4 hitting c2.'},
+  {n:'2...Bf5 (they copy you)',m:'d4 d5 Bf4 Bf5',rec:'c4',why:'Black\'s bishop left b7 and d5 lighter. c4 hits d5, and Qb3 can follow to attack b7.'},
+  {n:'2...h6 (a wasted move)',m:'d4 d5 Bf4 h6',rec:'e3',why:'...h6 does nothing for the center. Collect the free tempo: develop and castle a move ahead.'},
+  {n:'1...Nf6 2.Bf4 Nh5 (hitting your bishop)',m:'d4 Nf6 Bf4 Nh5',rec:'Bd2',why:'A knight on the rim. Keep the bishop or let it be traded for a time-wasting knight. Either way, Black moved one piece three times.'},
+  {n:'1...d5 2.Bf4 e5!? (a gambit)',m:'d4 d5 Bf4 e5',rec:'Bxe5',why:'Take free material when nothing bad happens next. Check their checks and captures first, then grab.'}]},
+italian:{tag:'Italian_Game',
+ tac:[
+  {n:'The Légal trap',lv:0,m:'e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6',rec:'Nxe5',why:'Nxe5! If ...Bxd1, then Bxf7+ Ke7 and Nd5 is mate. The pinned knight wasn\'t really pinned.'},
+  {n:'Punish 2...f6',lv:0,m:'e4 e5 Nf3 f6',rec:'Nxe5',why:'...f6 takes the knight\'s square from Black and weakens the king. Nxe5! and if ...fxe5, Qh5+ wins material.'},
+  {n:'Don\'t take the bait on e5',lv:1,m:'e4 e5 Nf3 Nc6 Bc4 Nd4',rec:'Nxd4',why:'Nxe5?? Qg5! hits the knight and g2. Take the knight that came forward, or simply castle.'},
+  {n:'Punish ...Nxd5: the Fried Liver',lv:2,m:'e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5',rec:'Nxf7',why:'Nxf7! After ...Kxf7 Qf3+ the king has to come forward to defend the d5 knight, and Nc3 piles on. Calculate it before you sacrifice: you need checks and threats every move.'}],
+ off:[
+  {n:'3...h6 (a wasted move)',m:'e4 e5 Nf3 Nc6 Bc4 h6',rec:'O-O',why:'They spent a move on nothing. Use it: castle, then c3 and d4 to take the whole center.'},
+  {n:'3...Qf6 (early queen)',m:'e4 e5 Nf3 Nc6 Bc4 Qf6',rec:'Nc3',why:'Develop with a threat: Nc3 heads to d5 to hit the queen and c7. Punish queens with tempo.'},
+  {n:'2...d6 (Philidor)',m:'e4 e5 Nf3 d6',rec:'d4',why:'A passive move. Strike the center with d4 while you are ahead in space.'},
+  {n:'3...Nge7 (passive knight)',m:'e4 e5 Nf3 Nc6 Bc4 Nge7',rec:'Ng5',why:'The knight on e7 blocks the bishop and queen. f7 is weak. Ng5 attacks it twice.'},
+  {n:'3...d6 (solid but slow)',m:'e4 e5 Nf3 Nc6 Bc4 d6',rec:'c3',why:'No threats here. Follow the plan: c3, d4 or d3, castle. Don\'t invent an attack.'}]},
+qg:{tag:'Queens_Gambit',
+ tac:[
+  {n:'Punish ...b5 greed',lv:0,m:'d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5',rec:'Qf3',why:'The long diagonal is open. Qf3 hits the a8 rook, and Black can\'t cover everything.'},
+  {n:'Albin Counter-Gambit: stay calm',lv:1,m:'d4 d5 c4 e5 dxe5 d4',rec:'Nf3',why:'e3?! walks into the Lasker trap (...Bb4+ and ...dxe3). Just develop: Nf3, then g3 and Bg2.'},
+  {n:'Don\'t fall for the Elephant Trap',lv:1,m:'d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5',rec:'e3',why:'Nxd5?? Nxd5! Bxd8 Bb4+ wins your queen back with interest. The d5 pawn is poisoned.'}],
+ off:[
+  {n:'2...Bf5 (Baltic Defense)',m:'d4 d5 c4 Bf5',rec:'Qb3',why:'With the bishop gone from c8, nothing defends b7. Qb3 hits b7 and d5 at the same time.'},
+  {n:'2...Nc6 (Chigorin)',m:'d4 d5 c4 Nc6',rec:'Nf3',why:'Black blocks the c-pawn. Develop and keep the center: Nf3, Nc3, then e3 or cxd5.'},
+  {n:'2...e5 (Albin)',m:'d4 d5 c4 e5',rec:'dxe5',why:'Take the pawn. Then develop and return it only if it helps.'},
+  {n:'2...c5 (symmetric)',m:'d4 d5 c4 c5',rec:'cxd5',why:'Open the center while Black\'s pieces are home. cxd5 and the queen recapture comes with tempo for you.'}]},
+caro:{tag:'Caro-Kann_Defense',
+ tac:[
+  {n:'Avoid Nd6 mate',lv:0,m:'e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Qe2',rec:'Ndf6',why:'...Ngf6?? allows Nd6#, because the e7 pawn is pinned by the queen. Move the d7 knight first.'},
+  {n:'Hit the early bishop',lv:0,m:'e4 c6 Bc4',rec:'d5',why:'...d5 attacks the bishop and takes the center at the same time. Moves that do two things are the best.'},
+  {n:'Trade off your problem bishop',lv:1,m:'e4 c6 d4 d5 e5 Bf5 Bd3',rec:'Bxd3',why:'Your light bishop is outside the chain, but White offers a trade of White\'s good bishop. Take it.'}],
+ off:[
+  {n:'2.Qf3 (early queen)',m:'e4 c6 Qf3',rec:'d5',why:'Play your normal ...d5. The queen on f3 blocks White\'s own knight. Develop and gain time.'},
+  {n:'2.Nf3 d5 3.Nc3 (Two Knights)',m:'e4 c6 Nf3 d5 Nc3',rec:'Bg4',why:'Pin the f3 knight and pressure e4. Develop before you take on e4.'},
+  {n:'3.f3 (Fantasy Variation)',m:'e4 c6 d4 d5 f3',rec:'e6',why:'f3 weakens White\'s kingside and takes the knight\'s best square. ...e6 and ...c5 strike back.'},
+  {n:'3.Bd3 (offering e4)',m:'e4 c6 d4 d5 Bd3',rec:'dxe4',why:'Take the pawn and develop ...Nf6 with tempo on the bishop.'},
+  {n:'Advance: 4.g4 hits your bishop',m:'e4 c6 d4 d5 e5 Bf5 g4',rec:'Bd7',why:'Don\'t get trapped. Step back to safety. g4 weakened White\'s kingside for later.'}]},
+scandi:{tag:'Scandinavian_Defense',
+ tac:[
+  {n:'Nd5 discovered attack on your queen',lv:1,m:'e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 Bd2 e6 Nd5',rec:'Qd8',why:'The bishop on d2 now attacks your queen. Step back to d8. After the trade on f6, recapture with a pawn and stay solid.'},
+  {n:'Don\'t leave the queen in the center',lv:0,m:'e4 d5 exd5 Qxd5 Nc3',rec:'Qa5',why:'The queen must move. a5 or d6 are safe. Don\'t go to e5+ or d8 without a reason.'}],
+ off:[
+  {n:'2.e5 (they push past you)',m:'e4 d5 e5',rec:'Bf5',why:'Now it\'s like a French Defense with your bishop free. Develop it outside, then ...e6 and ...c5.'},
+  {n:'2.Nc3 (declining)',m:'e4 d5 Nc3',rec:'d4',why:'Gain space with tempo on the knight. Or take on e4. Both keep the initiative.'},
+  {n:'3.Nf3 (instead of Nc3)',m:'e4 d5 exd5 Qxd5 Nf3',rec:'Bg4',why:'Your queen is safe on d5 for now. Develop with ...Bg4 or ...Nf6 and keep pressure on d4.'},
+  {n:'2.d3 (passive)',m:'e4 d5 d3',rec:'dxe4',why:'Open the d-file against an uncastled king, or play ...e5 and take the center.'}]},
+pirc:{tag:'Pirc_Defense',
+ tac:[
+  {n:'Hit the bishop with tempo',lv:0,m:'e4 d6 Bc4',rec:'Nf6',why:'...Nf6 develops and attacks e4. Develop with threats whenever you can.'},
+  {n:'Austrian: the e5 push',lv:1,m:'e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 e5',rec:'Nfd7',why:'The knight steps back to d7 to hit e5 again. Next ...c5 or ...dxe5 breaks open the center.'}],
+ off:[
+  {n:'3.e5 (early push)',m:'e4 d6 d4 Nf6 e5',rec:'dxe5',why:'Take, and White\'s center is gone. Follow with ...Nd5 or ...Nfd7.'},
+  {n:'4.Bc4 (aiming at f7)',m:'e4 d6 d4 Nf6 Nc3 g6 Bc4',rec:'Bg7',why:'Finish your setup: ...Bg7 and ...O-O. Be careful with ...Nxe4 tricks only when you have calculated them.'},
+  {n:'3.Bd3 (slow)',m:'e4 d6 d4 Nf6 Bd3',rec:'e5',why:'Strike the center right away. White\'s bishop blocks the d-pawn\'s support.'}]},
+qgd:{tag:'Queens_Gambit_Declined',
+ tac:[
+  {n:'The Elephant Trap',lv:0,m:'d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 Nxd5',rec:'Nxd5',why:'Give up your queen! After Bxd8 Bb4+, White must give the queen back and you\'re up a piece.'},
+  {n:'Hold d5 against early Bf4',lv:1,m:'d4 d5 Bf4',rec:'c5',why:'Against the London, hit d4 right away with ...c5. If ...Qb6 follows, b2 is weak.'}],
+ off:[
+  {n:'2.e4 (Blackmar-Diemer gambit)',m:'d4 d5 e4',rec:'dxe4',why:'Take the pawn and develop. White wants f3. Answer with ...Nf6 and ...Bf5, or ...e5.'},
+  {n:'2.Nc3 (Veresov)',m:'d4 d5 Nc3',rec:'Nf6',why:'Develop normally. White\'s knight blocks the c-pawn, so ...c5 later is strong.'},
+  {n:'3.Qa4+ (early check)',m:'d4 d5 c4 e6 Qa4+',rec:'Bd7',why:'Block with a developing piece: the bishop gains time because the queen must move again. Checks aren\'t dangerous just because they\'re checks.'}]},
+kid:{tag:'Kings_Indian_Defense',
+ tac:[
+  {n:'Kick the Trompowsky bishop',lv:1,m:'d4 Nf6 Bg5',rec:'Ne4',why:'...Ne4 hits the bishop and centralises. White must decide right away.'},
+  {n:'Free pawn in the center',lv:0,m:'d4 Nf6 e4',rec:'Nxe4',why:'An unprotected pawn. Take it. Count defenders first: nothing protects e4.'}],
+ off:[
+  {n:'5.e5 (kicking your knight)',m:'d4 Nf6 c4 g6 Nc3 Bg7 e4 O-O e5',rec:'Ne8',why:'Step back and hit the overextended pawn with ...d6. Over-pushed pawns become targets.'},
+  {n:'2.Bf4 (London vs your KID)',m:'d4 Nf6 Bf4',rec:'g6',why:'Keep your setup: ...g6, ...Bg7, ...O-O, ...d6, then ...e5 or ...c5.'}]}
+};
+
+/* ---------- openings: play vs engine, tactics, off-book ---------- */
+const ALT={london:['London_System','Queens_Pawn_Game'],italian:['Italian_Game'],qg:['Queens_Gambit_Declined','Queens_Gambit_Accepted','Slav_Defense'],caro:['Caro-Kann_Defense'],scandi:['Scandinavian_Defense'],pirc:['Pirc_Defense'],qgd:['Queens_Gambit_Declined'],kid:['Kings_Indian_Defense']};
+for(const o of OPENINGS){const t=OPX[o.id].tag;TN[t]=o.name+' (opening)';ANG[t]=ALT[o.id];if(![...$('#ptheme').options].some(x=>x.value===t))$('#ptheme').insertAdjacentHTML('beforeend',`<option value="${t}">${esc(o.name)} (opening)</option>`)}
+const myElo=()=>+store.get('myelo',0)||(REP&&REP.rate&&REP.rate.adj)||800;
+const lvOf=e=>e<1000?0:e<1400?1:2;const LVN=['Under 1000','1000–1400','1400+'];
+function botParams(e){return e<600?{d:1,rnd:.3,m:400}:e<900?{d:2,rnd:.18,m:250}:e<1200?{d:3,rnd:.1,m:150}:e<1500?{d:5,rnd:.05,m:90}:e<1800?{d:7,rnd:.02,m:50}:e<2100?{d:10,rnd:0,m:25}:{d:14,rnd:0,m:10}}
+const PLAY={gen:0};
+function playSetup(){const o=OPN(OT.op),me=myElo();$('#pelo').innerHTML=[[-100,'100 below'],[0,'Equal'],[100,'100 above'],[300,'300 above']].map(([d,l])=>`<option value="${d}"${d===+(PLAY.d??0)?' selected':''}>${l} (~${Math.max(200,me+d)})</option>`).join('');
+  $('#pcol').value=PLAY.col&&PLAY.op===o.id?PLAY.col:o.side;$('#pme').value=me;playNew()}
+function playNew(fen){const o=OPN(OT.op);PLAY.gen++;ENG.stop();PLAY.op=o.id;PLAY.started=1;PLAY.col=$('#pcol').value||o.side;PLAY.d=+$('#pelo').value;PLAY.elo=Math.max(200,myElo()+PLAY.d);PLAY.over=false;PLAY.out=null;PLAY.fromFen=fen||null;
+  ob.game=new Chess(fen||undefined);ob.orient=PLAY.col;ob.last=null;ob.hint=null;ob.arrow=null;ob.sel=null;ob.targets=[];$('#pres').innerHTML='';playStatus();playNext()}
+function bookLines(){if(PLAY.fromFen)return[];const h=ob.game.history();return OPN(OT.op).lines.filter(l=>!l.learn).map(l=>({l,t:parseLine(l.m).map(x=>x.san)})).filter(x=>x.t.length>h.length&&h.every((s,i)=>x.t[i]===s))}
+function playStatus(){const h=ob.game.history();let t;if(PLAY.fromFen)t='Playing from the training position.';else if(!h.length)t='Game start. Play your opening.';
+  else{const bl=bookLines(),inb=OPN(OT.op).lines.some(l=>{const tt=parseLine(l.m).map(x=>x.san);return h.length<=tt.length&&h.every((s,i)=>tt[i]===s)});
+    if(inb)t=`<b class="good">In book ✓</b> ${esc((bl[0]||{l:{n:OPN(OT.op).name}}).l.n)}, move ${Math.ceil(h.length/2)}.`;
+    else{if(!PLAY.out)PLAY.out={ply:h.length,san:h[h.length-1]};const mine=((PLAY.out.ply-1)%2===0?'w':'b')===PLAY.col;t=mine?`<b>You left the book</b> on move ${Math.ceil(PLAY.out.ply/2)} with ${esc(PLAY.out.san)}. Fine, if it fits the plan. Now it's a thinking game: checks, captures, threats, then improve your worst piece.`:`<b>Off-book!</b> They played ${esc(PLAY.out.san)} on move ${Math.ceil(PLAY.out.ply/2)}. Thinking time: what did it change, what did it weaken? Checks, captures, threats, then develop toward your plan.`}}
+  $('#pstat').innerHTML=t}
+function playEnd(){const g=ob.game;if(!g.game_over())return false;PLAY.over=true;ob.interactive=false;ob.render();const me=PLAY.col;let r=g.in_checkmate()?(g.turn()===me?'You lost by checkmate.':'Checkmate. You won!'):'Draw.';
+  playResult(r);return true}
+function playResult(r){const pgn=ob.game.pgn();const fen=ob.game.fen().replace(/ /g,'_');$('#pres').innerHTML=`<b>${esc(r)}</b> <a class="btn sm ghost" href="https://lichess.org/analysis/standard/${encodeURI(fen)}" target="_blank" rel="noopener">Final position on Lichess</a> <button class="btn sm ghost" id="pcpy">Copy PGN</button>`;
+  $('#pcpy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(pgn);e.target.textContent='Copied'}catch(_){e.target.textContent='Copy blocked'}})}
+function playNext(){if(playEnd())return;const g=ob.game;if(g.turn()===PLAY.col){ob.interactive=true;ob.render();return}ob.interactive=false;ob.render();const gen=PLAY.gen;const P=botParams(PLAY.elo);
+  const done=(u,uci)=>{if(gen!==PLAY.gen||PLAY.over)return;const m=g.move(uci?U(u):u);if(!m)return;ob.last=m;ob.arrow=null;playStatus();playNext()};
+  const bl=bookLines();if(bl.length&&Math.random()<.75){const x=bl[Math.floor(Math.random()*bl.length)];setTimeout(()=>done(x.t[g.history().length]),450);return}
+  if(Math.random()<P.rnd){const ms=g.moves();setTimeout(()=>done(ms[Math.floor(Math.random()*ms.length)]),500);return}
+  analyse(g.fen(),'depth '+P.d,{multipv:4}).then(r=>{const L=(r.lines.length?r.lines:[{cp:r.cp,pv:[r.best]}]).filter(l=>l.pv&&l.pv[0]);const best=L[0].cp;const c=L.filter(l=>best-l.cp<=P.m);const pick=c[Math.floor(Math.random()*c.length)];setTimeout(()=>done(pick.pv[0],1),250)})
+  .catch(()=>{$('#pstat').innerHTML='The engine could not start in this browser.'})}
+function playMove(mv){if(PLAY.over)return;ob.arrow=null;playStatus();playNext()}
+$('#pnew').addEventListener('click',()=>playNew());$('#pelo').addEventListener('change',()=>playNew());$('#pcol').addEventListener('change',()=>playNew());
+$('#pback').addEventListener('click',()=>{if(PLAY.over)return;PLAY.gen++;ENG.stop();const g=ob.game;g.undo();if(g.turn()!==PLAY.col)g.undo();const h=g.history({verbose:true});ob.last=h[h.length-1]||null;if(PLAY.out&&g.history().length<PLAY.out.ply)PLAY.out=null;playStatus();playNext()});
+$('#presign').addEventListener('click',()=>{if(PLAY.over)return;PLAY.over=true;PLAY.gen++;ob.interactive=false;ob.render();playResult('You resigned.')});
+
+const OX={i:0};
+function oxList(){const o=OPN(OT.op),X=OPX[o.id],kind=OT.mode,me=myElo(),lv=lvOf(me);let arr=X[kind].map((t,i)=>({t,i}));if(kind==='tac')arr.sort((a,b)=>(Math.abs(a.t.lv-lv)-Math.abs(b.t.lv-lv))||(a.t.lv-b.t.lv));
+  $('#oxhead').innerHTML=kind==='tac'?`<h3>Tactics and traps in the ${esc(o.name)}</h3><p class="sub">The tricks that decide games at club level, sorted for your rating (~${me}). Find the move, then read why.</p><p><a class="btn sm" href="#puzzles" data-go='${esc(JSON.stringify(['puzzles',{theme:X.tag,diff:me<1200?'easiest':me<1600?'easier':'normal'}]))}'>Endless ${esc(o.name)} puzzles at your level</a></p>`
+    :`<h3>When they go off-book</h3><p class="sub">Low-rated opponents rarely play the main line. These are the odd moves you'll actually meet. There's no line to memorise: look at the position, use the checklist, and play a good move. The engine accepts any move that's nearly as good as its best.</p><ol class="chk"><li>What does their move threaten?</li><li>What did it weaken or leave behind?</li><li>Did it break a rule (early queen, wasted move, no development)? Punish it with development and the center.</li><li>Keep your setup unless there's a tactic.</li></ol>`;
+  const done=store.get('oxdone',{});
+  $('#oxlist').innerHTML=arr.map(({t,i})=>`<button class="tab${i===OX.i?' on':''}" data-x="${i}">${done[o.id+kind+i]?'✓ ':''}${esc(t.n)}${kind==='tac'?` <small>${LVN[t.lv]}${t.lv===lv?' · your level':''}</small>`:''}</button>`).join('');
+  $$('#oxlist [data-x]').forEach(b=>b.addEventListener('click',()=>{OX.i=+b.dataset.x;oxList()}));oxLoad(arr.some(a=>a.i===OX.i)?OX.i:arr[0].i)}
+function oxLoad(i){const o=OPN(OT.op),t=OPX[o.id][OT.mode][i];OX.i=i;OX.t=t;OX.gen=(OX.gen||0)+1;const g=new Chess();let last=null;t.m.split(' ').forEach(s=>last=g.move(s));OX.fen=g.fen();OX.done=false;
+  ob.game=g;ob.orient=o.side;ob.last=last;ob.arrow=last?last.from+last.to:null;ob.hint=null;ob.interactive=true;ob.render();
+  $('#oxmsg').innerHTML=`They just played <b>${esc(last.san)}</b> (arrow). ${OT.mode==='tac'?'<b>Find the strongest move.</b>':'<b>Your move.</b> Run the checklist first.'}`;$('#oxafter').hidden=true}
+async function judgeMove(mv){if(OX.done)return;OX.done=true;ob.interactive=false;ob.arrow=null;ob.render();const t=OX.t,fen=OX.fen,gen=OX.gen,u=uciOf(mv);$('#oxmsg').innerHTML=`You played <b>${esc(mv.san)}</b>. Checking with the engine…`;
+  const recM=new Chess(fen).move(t.rec);let good=recM&&recM.san===mv.san,txt='';
+  try{const [a,b]=await Promise.all([analyse(fen,'depth 12'),analyse(fen,'depth 12',{searchmoves:u})]);if(gen!==OX.gen)return;const diff=a.cp-b.cp;const bm=new Chess(fen).move(U(a.best));
+    if(!good)good=diff<=35;const ok2=!good&&diff<=90;txt=good?`<b class="good">✓ ${diff<=12||(recM&&recM.san===mv.san)?'Excellent':'Good thinking'}: ${esc(mv.san)}.</b> ${diff>12&&bm&&bm.san!==mv.san?`(The engine slightly prefers ${esc(bm.san)}.) `:''}`:ok2?`<b class="warm">${esc(mv.san)} is playable but not the most useful move.</b> Stronger: <b>${esc(recM?recM.san:bm.san)}</b>. `:`<b class="bad">${esc(mv.san)} costs you about ${(diff/100).toFixed(1)} pawns.</b> Better was <b>${esc(recM?recM.san:bm.san)}</b>${bm&&recM&&bm.san!==recM.san?` (engine: ${esc(bm.san)})`:''}. `}
+  catch(e){if(gen!==OX.gen)return;txt=good?'<b class="good">✓ That\'s the move.</b> ':`<b>The suggested move here is ${esc(recM.san)}.</b> `}
+  txt+=esc(t.why);if(good){const d=store.get('oxdone',{});d[OT.op+OT.mode+OX.i]=1;store.set('oxdone',d)}
+  $('#oxmsg').innerHTML=txt;$('#oxafter').hidden=false;if(good){oxListMarks()}}
+function oxListMarks(){const d=store.get('oxdone',{});$$('#oxlist [data-x]').forEach(b=>{const i=+b.dataset.x;if(d[OT.op+OT.mode+i]&&!b.textContent.startsWith('✓'))b.insertAdjacentText('afterbegin','✓ ')})}
+$('#oxretry').addEventListener('click',()=>oxLoad(OX.i));
+$('#oxnext').addEventListener('click',()=>{const n=OPX[OT.op][OT.mode].length;OX.i=(OX.i+1)%n;oxList()});
+$('#oxplay').addEventListener('click',()=>{const fen=ob.game.fen();OT.mode='play';$$('#omode button').forEach(b=>b.classList.toggle('on',b.dataset.m==='play'));$('#olearn').hidden=true;$('#ox').hidden=true;$('#oplay').hidden=false;
+  const me=myElo();$('#pelo').innerHTML=[[-100,'100 below'],[0,'Equal'],[100,'100 above'],[300,'300 above']].map(([d,l])=>`<option value="${d}"${d===0?' selected':''}>${l} (~${Math.max(200,me+d)})</option>`).join('');$('#pcol').value=OPN(OT.op).side;$('#pme').value=me;playNew(fen)});
+
+$('#pme').addEventListener('change',e=>{const v=Math.max(200,Math.min(3000,+e.target.value||800));store.set('myelo',v);playSetup()});
 
 /* ---------- routing ---------- */
 const VIEWS=['analyze','plan','puzzles','openings','middlegame','endgames','evaluate','library'];
