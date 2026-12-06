@@ -2785,16 +2785,20 @@ async function rvStart(meta){RV.meta=meta;RV.gen=(RV.gen||0)+1;const gen=RV.gen;
   if(!await pass('depth 18 movetime 1500','Deep analysis (Stockfish 19, refining the grades)'))return;const cur=RV.i;rvClassify();rvRender();rvGo(cur);$('#rvprog').innerHTML='<em class="mut">Deep analysis complete (Stockfish 19, depth 18).</em>'}
 function matOf(fen,c){let s=0;new Chess(fen).board().forEach(r=>r.forEach(p=>{if(p&&p.type!=='k')s+=(p.color===c?1:-1)*PVAL[p.type]}));return s}
 function rvClassify(){RV.cls=[];RV.acc={w:[],b:[]};const book=new Set();for(const o of OPENINGS)for(const l of o.lines){const t=parseLine(l.m).map(x=>x.san);let ok=true;t.forEach((s,i)=>{if(ok&&RV.mv[i]&&RV.mv[i].san===s)book.add(i);else ok=false})}
-  RV.mv.forEach((m,i)=>{const s=m.color==='w'?1:-1,b=RV.ev[i]*s,a=RV.ev[i+1]*s,wb=wp(b),wa=wp(a),loss=Math.max(0,wb-wa);const acc=Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*loss)-3.1669));RV.acc[m.color].push(acc);
-    const u=uciOf(m),nLegal=new Chess(RV.fens[i]).moves().length;let c=(u===RV.best[i]||loss<0.5)?'best':loss<2?'excellent':loss<5?'good':loss<10?'inaccuracy':loss<20?'mistake':'blunder';
-    const allowsMate=RV.mate[i+1]!=null&&RV.mate[i+1]*s<0&&!(RV.mate[i]!=null&&RV.mate[i]*s<0);
-    if((c==='mistake'||c==='blunder')&&!allowsMate&&(wa>=90||wb<=10))c='inaccuracy';
+  RV.mv.forEach((m,i)=>{const s=m.color==='w'?1:-1,b=RV.ev[i]*s,a=RV.ev[i+1]*s,wb=wp(b),wa=wp(a),winLoss=Math.max(0,wb-wa);
+    const cl=x=>Math.max(-3000,Math.min(3000,x)),cpLoss=Math.max(0,cl(b)-cl(a)),decided=wb>=88||wb<=12;
+    // In decided positions win% barely moves, so judge by how much the evaluation dropped instead.
+    const loss=decided?Math.max(winLoss,cpLoss/30):winLoss;
+    const acc=Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*loss)-3.1669));RV.acc[m.color].push(acc);
+    const u=uciOf(m),nLegal=new Chess(RV.fens[i]).moves().length;let c=(u===RV.best[i]||cpLoss<=5)?'best':loss<2?'excellent':loss<5?'good':loss<10?'inaccuracy':loss<20?'mistake':'blunder';
+    const allowsMate=RV.mate[i+1]!=null&&RV.mate[i+1]*s<0&&!(RV.mate[i]!=null&&RV.mate[i]*s<0),missesMate=RV.mate[i]!=null&&RV.mate[i]*s>0&&!(RV.mate[i+1]!=null&&RV.mate[i+1]*s>0);
+    if(allowsMate)c='blunder';else if(c==='blunder'&&decided&&!missesMate)c='mistake';
     if(nLegal===1)c='forced';else if((book.has(i)&&loss<5)||(i<10&&loss<3&&Math.abs(b)<150))c='book';
     const mateWin=RV.mate[i+1]!=null&&RV.mate[i+1]*s>0;if((c==='best'||c==='excellent')&&loss<1.5&&wa>=45&&(wb<95||mateWin)){const pv=RV.pv[i+1]||[];if(pv[0]){const g=new Chess(RV.fens[i+1]),r1=g.move(U(pv[0]));if(r1&&r1.captured){if(pv[1])g.move(U(pv[1]));if(matOf(RV.fens[i],m.color)-matOf(g.fen(),m.color)>=2)c='brilliant'}}}
     if(c==='best'&&nLegal>1&&RV.second[i]!=null&&wb<92){const sec=wp(RV.second[i]*s),takesFree=m.captured&&(()=>{const h=hangInfo(RV.fens[i],m.to);return h&&h.hanging})();if(wb-sec>=12&&!takesFree)c='great'}
     const prev=RV.cls[i-1];if(prev&&['mistake','blunder'].includes(prev.c)&&loss>=10&&wb>=60&&c!=='forced')c='miss';
     RV.cls[i]={c,loss,b,a}})}
-const rvAccOf=c=>{const a=RV.acc[c];return a.length?a.reduce((x,y)=>x+y,0)/a.length:0};
+const rvAccOf=c=>{const a=RV.acc[c];if(!a.length)return 0;const mean=a.reduce((x,y)=>x+y,0)/a.length,harm=a.length/a.reduce((x,y)=>x+1/Math.max(y,5),0);return (mean+harm)/2};
 function rvFirstKey(){const me=RV.meta.col||'w';let k=-1,mx=0;RV.cls.forEach((x,i)=>{if(RV.mv[i].color===me&&x.loss>mx){mx=x.loss;k=i}});return k>=0?k+1:0}
 function fmtW(cp,mt){if(mt!=null&&mt!==0)return (mt>0?'M':'-M')+Math.abs(mt);return Math.abs(cp)>=9000?(cp>0?'White mates':'Black mates'):(cp>0?'+':'')+(cp/100).toFixed(1)}
 function rvRender(){const me=RV.meta.col||'w';const cnt=c=>['brilliant','great','best','excellent','good','book','inaccuracy','mistake','miss','blunder'].map(k=>[k,RV.cls.filter((x,i)=>RV.mv[i].color===c&&x.c===k).length]);
