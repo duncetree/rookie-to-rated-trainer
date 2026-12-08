@@ -23,6 +23,34 @@ a{color:var(--acc)}.mut{color:var(--mut)}.band{padding:clamp(24px,4vw,56px) max(
 .btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--acc);color:#fff;font:700 16px "Public Sans",sans-serif;text-decoration:none;cursor:pointer}.btn.sm{min-height:38px;padding:0 14px;font-size:14px}.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.btn:disabled{opacity:.5}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* professional pass */
+.top{flex-wrap:nowrap;gap:12px 18px;padding:12px max(4vw,16px)}
+.top .tabs{margin-left:auto}
+.hchip{flex:none}
+.hc{background:transparent;border:1px solid #ffffff2e;border-radius:8px;padding:0 12px;min-height:36px;gap:8px;font-size:13px}
+.hc .lvn{font-weight:700}
+.hsep{width:1px;height:14px;background:#ffffff40}
+@media(max-width:1180px){.top{flex-wrap:wrap}.top .tabs{order:3;width:100%;margin-left:0}}
+@media(max-width:640px){.hchip{display:none!important}#acct{margin-left:auto}}
+#rvfirst,#rvprev,#rvnext,#rvlast{font-size:22px;min-width:48px;justify-content:center;line-height:1}
+.nb>.bdg,.bcard>.bdg{flex:none!important;display:inline-grid!important}
+.bdg{display:inline-grid;place-items:center;flex:none;border-radius:50%;background:#efe9e0;color:#9b8f80!important;font-family:"Public Sans",sans-serif!important;font-weight:800;letter-spacing:.02em;box-shadow:inset 0 0 0 2px #00000010}
+.bdg.on{color:#fff!important;box-shadow:inset 0 0 0 3px #ffffff55,0 2px 6px #0002}
+.bdg.lvl{background:var(--acc)}
+.bcard.on{border-color:var(--line);box-shadow:0 1px 0 var(--line)}
+.tab.done{box-shadow:inset 3px 0 0 var(--good)}
+.extband{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.extrow{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between}
+.extrow h2{margin:0 0 6px;font-size:clamp(22px,2.4vw,28px)}.extrow p{margin:0;color:var(--mut);max-width:62ch}
+.extlogo{width:48px;height:48px;flex:none;border-radius:12px;background:var(--wal2);display:grid;place-items:center}
+.extlogo i{width:26px;height:26px;display:grid;grid-template:1fr 1fr/1fr 1fr;border-radius:4px;overflow:hidden}.extlogo i b:nth-child(odd){background:var(--map)}.extlogo i b:nth-child(even){background:var(--sqd)}
+.exthead{display:flex;gap:16px;align-items:flex-start}
+.extgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:22px}@media(max-width:860px){.extgrid{grid-template-columns:minmax(0,1fr)}}
+.extsteps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}.extsteps li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}.extsteps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--wal2);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.extfeat{list-style:none;padding:0;margin:0;display:grid;gap:10px}.extfeat li{padding-left:16px;position:relative}.extfeat li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.extnote{font-size:13.5px;color:var(--mut);margin-top:10px}
+</style>
 </head>
 <body>
 <style>
@@ -38,8 +66,8 @@ nav.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto;align-items:center
 .lvrow{display:flex;align-items:center;gap:10px;margin-top:18px;font-weight:700;font-size:14px}.lvrow .xpb{flex:1;background:#0002}.sk{display:flex;justify-content:space-around;gap:10px}.sk>div{display:grid;justify-items:center;gap:2px}.sk b{font:700 40px/1 "Zilla Slab",serif;display:flex;align-items:center;gap:4px}.sk span{font-size:13px}.almost{margin:12px 0 4px;font-weight:700;font-size:13px;text-align:left}.nb{display:flex;gap:8px;align-items:center;text-align:left;color:var(--wal2);text-decoration:none;padding:4px 0}.nb>span{display:grid;gap:2px;flex:1;min-width:0}.nb .xpb{width:100%;background:#0002}.nb em{font-style:normal;font-size:11.5px;color:#6b4f3a}.allb{display:block;margin-top:8px;font-weight:700;color:var(--wal2);font-size:13.5px}
 @media(max-width:700px){.hc .xpb{display:none}}#sesbar{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:#fff1;border-radius:12px;padding:8px 12px}#sesbar[hidden]{display:none}#sesbar b{flex:1 1 220px}#sesbar.late #sestime{color:#ffb39f}#sesbar .btn.ghost{color:#f6ecdf;box-shadow:inset 0 0 0 1.5px #fff4}
 </style>
-<header class="top"><a class="brand" href="#analyze"><i><b></b><b></b><b></b><b></b></i>Rookie to Rated <small>Free chess trainer</small></a>
-<div class="hchip" id="chip"></div><nav class="tabs" id="nav" aria-label="Sections"></nav><div id="sesbar" hidden role="region" aria-label="Training session"><b id="sestitle"></b><span id="sestime"></span><a class="btn sm" id="sesopen" href="#" data-go="">Open</a><a class="btn sm" id="sesext" target="_blank" rel="noopener" hidden>Open link</a><button class="btn sm ghost" id="sesnext">Done, next step</button><button class="btn sm ghost" id="sesend">End</button></div></header>
+<header class="top"><a class="brand" href="#analyze"><i><b></b><b></b><b></b><b></b></i>Rookie to Rated</a>
+<nav class="tabs" id="nav" aria-label="Sections"></nav><div class="hchip" id="chip"></div><div id="sesbar" hidden role="region" aria-label="Training session"><b id="sestitle"></b><span id="sestime"></span><a class="btn sm" id="sesopen" href="#" data-go="">Open</a><a class="btn sm" id="sesext" target="_blank" rel="noopener" hidden>Open link</a><button class="btn sm ghost" id="sesnext">Done, next step</button><button class="btn sm ghost" id="sesend">End</button></div></header>
 
 <style>
 .board{display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);aspect-ratio:1;width:100%;border-radius:6px;overflow:hidden;box-shadow:0 0 0 6px var(--wal),0 18px 40px rgba(0,0,0,.35);user-select:none;touch-action:manipulation}
@@ -72,6 +100,7 @@ form#lookup{background:#fff1;border:1px solid #fff2;border-radius:14px;padding:1
  </form></div>
  <div class="bwrap"><div id="hboard"></div></div>
 </div></div>
+<div class="band extband"><div class="wrap extrow"><div class="exthead"><span class="extlogo"><i><b></b><b></b><b></b><b></b></i></span><div><h2>Free game review after every game</h2><p>Add the Rookie to Rated extension to Chrome. When your Chess.com or Lichess game ends, it opens a full Stockfish review here: accuracy, every move graded, and your biggest mistakes to retry.</p></div></div><div class="octl"><a class="btn" href="#extension">Get the Chrome extension</a></div></div></div>
 <style>
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,26px)}
 #report{display:grid;gap:20px}.rband:has(#report:empty){display:none}.rhead{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end}.kick{margin:0 0 4px;color:var(--mut);font-weight:600;font-size:14px}.lead{font-size:18px;margin:0}
@@ -178,7 +207,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <div id="rvmain" hidden><p><button class="btn sm ghost" id="rvback">← Pick another game</button> <a class="btn sm ghost" id="rvlichess" href="#" target="_blank" rel="noopener">Open on Lichess</a></p><div id="rvhead"></div><div id="rvprog" class="prog"></div>
 <svg id="rvgraph" class="rvg-graph" aria-label="Evaluation graph"></svg>
 <div class="tl"><div class="rvbw"><div id="rvbar" class="evbar"><i></i><em></em></div><div class="tbw"><div id="rvboard"></div></div></div>
-<div><div class="msgbox" id="rvcoach" aria-live="polite"></div><div class="octl"><button class="btn sm ghost" id="rvfirst">|◀</button><button class="btn sm ghost" id="rvprev">◀</button><button class="btn sm ghost" id="rvnext">▶</button><button class="btn sm ghost" id="rvlast">▶|</button></div>
+<div><div class="msgbox" id="rvcoach" aria-live="polite"></div><div class="octl"><button class="btn sm ghost" id="rvfirst" aria-label="First move">&laquo;</button><button class="btn sm ghost" id="rvprev" aria-label="Previous move">&lsaquo;</button><button class="btn sm ghost" id="rvnext" aria-label="Next move">&rsaquo;</button><button class="btn sm ghost" id="rvlast" aria-label="Last move">&raquo;</button></div>
 <div id="rvsum"></div><div id="rvmoves" class="rvmoves"></div><div id="rvkeys"></div></div></div></div>
 </div></div></section>
 <style>.vals{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.vals div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:14px;color:var(--mut)}.vals b{display:block;font:700 30px "Zilla Slab",serif;color:var(--ink)}@media(max-width:600px){.vals{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -241,9 +270,25 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <div id="cele" hidden role="dialog" aria-live="assertive"></div>
 <div id="toast" hidden role="status"></div><div id="modal" hidden role="dialog" aria-modal="true"><div><h3>Reset all progress?</h3><p>This clears your saved games, ratings, streak, badges, plan checkmarks and opening progress in this browser. It can't be undone.</p><div class="octl"><button class="btn" id="mreset">Yes, reset everything</button><button class="btn ghost" id="mcancel">Cancel</button></div></div></div>
 <div id="sesdone" hidden>Session complete. Nice work!</div>
+<section class="view" id="v-extension" hidden><div class="band"><div class="wrap">
+<div class="exthead"><span class="extlogo"><i><b></b><b></b><b></b><b></b></i></span><div><p class="kick">Chrome extension</p><h2 style="margin:0">Rookie to Rated Game Review</h2></div></div>
+<p class="lead" style="max-width:70ch;margin-top:14px">Get the post-game review that other sites charge for, free. When your game on Chess.com or Lichess ends, a "Review my game" button appears. One click opens the full review on this site.</p>
+<div class="extgrid">
+<div class="card"><h3 style="margin-top:0">Install it (about a minute)</h3>
+<p class="octl" style="margin:0 0 16px"><a class="btn" id="extstore" href="rookie-to-rated-extension.zip" download>Download for Chrome</a><span class="mut" id="extstorenote" style="align-self:center;font-size:14px">Version 1.3 · free · coming soon to the Chrome Web Store</span></p>
+<ol class="extsteps"><li><span>Unzip the download into a folder you'll keep (for example, Documents).</span></li><li><span>In Chrome, go to <b>chrome://extensions</b> and turn on <b>Developer mode</b> (top right).</span></li><li><span>Click <b>Load unpacked</b> and choose the unzipped folder.</span></li><li><span>Pin the extension, click it, enter your Chess.com username and press Save.</span></li></ol>
+<p class="extnote">Works in Chrome, Edge, Brave and other Chromium browsers on Windows, Mac and Chromebook.</p></div>
+<div class="card"><h3 style="margin-top:0">What it does</h3><ul class="extfeat">
+<li>Opens a review automatically the moment your game ends</li>
+<li>Accuracy for both players and every move graded, from Best to Blunder</li>
+<li>Evaluation graph, best-move arrows and "Retry this move" practice</li>
+<li>Runs Stockfish 19 in your browser: no account, no limits</li>
+<li>Only acts after a game is over, never during play</li>
+<li>Reads only the finished game's public moves. No tracking. See the <a href="privacy.html">privacy policy</a>.</li></ul></div>
+</div></div></div></section>
 <style>footer{background:var(--wal2);color:#cdbba7;font-size:13.5px}footer a{color:#f0d9b5}footer p{margin:4px 0;max-width:90ch}</style>
-<footer class="band"><div class="wrap"><p><b style="color:#fff">Rookie to Rated Trainer</b> is free, with no account and no ads. Your games and progress stay in your own browser.</p>
-<p>Game data comes from the public Chess.com and Lichess APIs; not affiliated with either. Puzzles from the Lichess puzzle database (CC0). Engine: Stockfish.js (GPL). Chess pieces "cburnett" by Colin M.L. Burnett, CC BY-SA 3.0. Move rules by chess.js (BSD). <a href="privacy.html" style="color:#f0d9b5">Privacy policy</a>.</p><p><button type="button" id="resetbtn" style="background:none;border:0;color:#f0d9b5;text-decoration:underline;cursor:pointer;font:inherit;padding:0">Reset my progress</button></p></div></footer>
+<footer class="band"><div class="wrap"><p><b style="color:#fff">Rookie to Rated Trainer</b> is free, with no ads. Your progress stays in your browser, or sign in to save it to your account.</p><p><a href="#extension">Chrome extension</a> · <a href="privacy.html">Privacy policy</a> · <a href="https://www.youtube.com/@RookietoRated" target="_blank" rel="noopener">YouTube</a></p>
+<p>Game data comes from the public Chess.com and Lichess APIs; not affiliated with either. Puzzles from the Lichess puzzle database (CC0). Engine: Stockfish.js (GPL). Chess pieces "cburnett" by Colin M.L. Burnett, CC BY-SA 3.0. Move rules by chess.js (BSD).</p><p><button type="button" id="resetbtn" style="background:none;border:0;color:#f0d9b5;text-decoration:underline;cursor:pointer;font:inherit;padding:0">Reset my progress</button></p></div></footer>
 <script>
 /*
  * Copyright (c) 2020, Jeff Hlywa (jhlywa@gmail.com)
@@ -2441,7 +2486,7 @@ function renderPlan(){const el=$('#planout');const R=REP,t=R?R.tier:1,P=buildPla
    <div class="phead"><div><p class="kick">${R?esc(R.user)+' · ':''}${TIERS[t].n} plan · week ${PL.week||1}</p><h2>${R&&R.wk&&R.wk.length?`Built around: ${R.wk.slice(0,3).map(w=>esc(w.name)).join(', ')}`:'Standard plan for your level'}</h2></div>
    <div class="prog"><span class="bar"><i style="width:${total?done/total*100:0}%"></i></span><em>${done}/${total} done</em><button class="btn sm ghost" id="nweek">Start next week</button><button class="btn sm ghost" id="cpy">Copy plan</button></div></div>
    ${R?'':`<p class="note">No games analysed yet. This is the standard plan for a Rookie. <a href="#analyze">Enter your username</a> to personalise it.</p>`}
-   <div class="week">${P.map((d,i)=>`<article class="day${d.bl?'':' rest'}${i===(new Date().getDay()+6)%7?' today':''}"><h3>${d.n}${i===(new Date().getDay()+6)%7?' <span class="tod">Today</span>':''}${d.bl?`<em>${d.bl.reduce((a,b)=>a+b.min,0)} min</em>`:''}</h3>${d.bl?`<button class="btn sm start" data-day="${i}">▶ Start this session</button>`:''}${d.bl?d.bl.map((b,j)=>`<div class="blk c-${b.cat}"><label class="ck"><input type="checkbox" data-k="${i}_${j}"${chk[i+'_'+j]?' checked':''}><span class="tm">${b.min}′</span></label><div><b>${esc(b.t)}</b><p>${esc(b.d)}</p>${b.m?`<p class="mat">Pair with: <a href="${b.mu}" target="_blank" rel="noopener">${esc(b.m)}</a></p>`:''}${b.links.length?`<p class="lk">${b.links.map(([l,u,o])=>`<a href="${u}"${u[0]==='#'?(o?` data-go='${esc(JSON.stringify(o))}'`:''):' target="_blank" rel="noopener"'}>${esc(l)}</a>`).join('')}</p>`:''}</div></div>`).join(''):'<p class="mut">Rest day. Optional: one Puzzle Streak run, just for fun.</p>'}</article>`).join('')}</div>
+   <div class="week">${P.map((d,i)=>`<article class="day${d.bl?'':' rest'}${i===(new Date().getDay()+6)%7?' today':''}"><h3>${d.n}${i===(new Date().getDay()+6)%7?' <span class="tod">Today</span>':''}${d.bl?`<em>${d.bl.reduce((a,b)=>a+b.min,0)} min</em>`:''}</h3>${d.bl?`<button class="btn sm start" data-day="${i}">Start this session</button>`:''}${d.bl?d.bl.map((b,j)=>`<div class="blk c-${b.cat}"><label class="ck"><input type="checkbox" data-k="${i}_${j}"${chk[i+'_'+j]?' checked':''}><span class="tm">${b.min}′</span></label><div><b>${esc(b.t)}</b><p>${esc(b.d)}</p>${b.m?`<p class="mat">Pair with: <a href="${b.mu}" target="_blank" rel="noopener">${esc(b.m)}</a></p>`:''}${b.links.length?`<p class="lk">${b.links.map(([l,u,o])=>`<a href="${u}"${u[0]==='#'?(o?` data-go='${esc(JSON.stringify(o))}'`:''):' target="_blank" rel="noopener"'}>${esc(l)}</a>`).join('')}</p>`:''}</div></div>`).join(''):'<p class="mut">Rest day. Optional: one Puzzle Streak run, just for fun.</p>'}</article>`).join('')}</div>
    <h3 class="h3b">12-week roadmap</h3><div class="road">${ROAD[grp(t)].map(r=>`<div class="ph"><span>${r[0]}</span><b>${r[1]}</b><p>${r[2]}</p></div>`).join('')}</div>`;
   const upd=()=>{PL.min=+$('#pmin').value;PL.days=+$('#pdays').value;PL.w=$('#pw').value;PL.e4=$('#pe4').value;PL.d4=$('#pd4').value;store.set('plan',PL);renderPlan()};
   ['#pmin','#pdays','#pw','#pe4','#pd4'].forEach(s=>$(s).addEventListener('change',upd));
@@ -2474,7 +2519,7 @@ function autoPlay(){const o=OPN(OT.op);ob.interactive=false;ob.render();moveList
   if(ob.game.turn()!==o.side){const gen=OT.gen;setTimeout(()=>{if(gen!==OT.gen)return;const t=OT.toks[OT.ply];ob.last=ob.game.move(t.san);OT.ply++;if(t.c)$('#ocom').innerHTML=`<span class="mut">Opponent:</span> <b>${esc(t.san)}</b> ${esc(t.c)}`;autoPlay()},450);return}
   ob.interactive=true;ob.render();if(OT.ply===0)$('#ocom').innerHTML=`<b>Your move.</b> Play the book move for ${o.side==='w'?'White':'Black'}. Tap a piece, then a square.`}
 function drillMove(mv){if(OT.mode==='play'){playMove(mv);return}if(OT.mode==='tac'||OT.mode==='off'){judgeMove(mv);return}if(OT.mode!=='drill')return;const exp=OT.toks[OT.ply];
-  if(mv.san.replace(/[+#]/g,'')===exp.san.replace(/[+#]/g,'')){OT.ply++;OT.wrong=0;$('#ocom').innerHTML=`<b class="good">✓ ${esc(mv.san)}</b> ${esc(exp.c||'')}`;autoPlay()}
+  if(mv.san.replace(/[+#]/g,'')===exp.san.replace(/[+#]/g,'')){OT.ply++;OT.wrong=0;$('#ocom').innerHTML=`<b class="good">${esc(mv.san)}</b> ${esc(exp.c||'')}`;autoPlay()}
   else{ob.game.undo();ob.last=null;OT.mist++;OT.wrong++;if(OT.wrong>=2){const v=ob.game.moves({verbose:true}).find(x=>x.san===exp.san);if(v)ob.hint=v.from}
     ob.render();$('#ocom').innerHTML=`<b class="bad">${esc(mv.san)} isn't the move here.</b> ${OT.wrong>=2?'Hint: the highlighted piece moves.':'Think about the plan, then try again.'}`}}
 $('#ofilter').addEventListener('change',renderOpList);
@@ -2551,8 +2596,8 @@ async function nextPuzzle(){$('#pmsg').innerHTML='Loading a puzzle…';$('#psol'
   $('#pmsg').innerHTML='Watch your opponent\'s move…';setTimeout(()=>{if(PZ.cur!==p)return;PZ.opp=pb.game.move(U(p.l));pb.last=PZ.opp;pb.arrow=p.l;pb.interactive=true;pb.render();PZ.oppTxt=`Your opponent just played <b>${esc(PZ.opp.san)}</b> (arrow).`;$('#pmsg').innerHTML=`${PZ.oppTxt} <b>Find the best move for ${pb.game.turn()==='w'?'White':'Black'}.</b> What does their move threaten or allow?`},900)}
 function pzMove(mv){const p=PZ.cur;if(!p||PZ.done)return;pb.arrow=null;const exp=p.s[PZ.i];const same=mv.from+mv.to===exp.slice(0,4);const mate=pb.game.in_checkmate();
   if(same&&mv.promotion!==exp[4]&&exp[4]){pb.game.undo();pb.last=pb.game.move(U(exp));pb.render()}
-  if(same||mate){PZ.i++;if(PZ.i>=p.s.length||mate){pzEnd(true);return}pb.interactive=false;$('#pmsg').innerHTML='<b class="good">✓ Good move.</b> Keep going…';
-    setTimeout(()=>{const om=pb.game.move(U(p.s[PZ.i]));pb.last=om;PZ.opp=om;pb.arrow=p.s[PZ.i];PZ.i++;pb.interactive=true;pb.render();PZ.oppTxt=`They answered <b>${esc(om.san)}</b>.`;$('#pmsg').innerHTML=`<b class="good">✓ Good.</b> ${PZ.oppTxt} Your move again. Finish it.`},650)}
+  if(same||mate){PZ.i++;if(PZ.i>=p.s.length||mate){pzEnd(true);return}pb.interactive=false;$('#pmsg').innerHTML='<b class="good">Good move.</b> Keep going…';
+    setTimeout(()=>{const om=pb.game.move(U(p.s[PZ.i]));pb.last=om;PZ.opp=om;pb.arrow=p.s[PZ.i];PZ.i++;pb.interactive=true;pb.render();PZ.oppTxt=`They answered <b>${esc(om.san)}</b>.`;$('#pmsg').innerHTML=`<b class="good">Good.</b> ${PZ.oppTxt} Your move again. Finish it.`},650)}
   else{pb.game.undo();pb.last=PZ.opp;pb.arrow=uciOf(PZ.opp);pb.render();if(!PZ.failed){PZ.failed=true;pzScore(false)}$('#pmsg').innerHTML=`<b class="bad">${esc(mv.san)} doesn't work.</b> ${PZ.oppTxt||''} Look again: what does that move allow? Try another move, or show the solution.`}}
 function pzScore(ok){const p=PZ.cur,exp=1/(1+10**((p.r-PZ.rating)/400));PZ.rating=Math.round(PZ.rating+24*((ok?1:0)-exp));store.set('pzr',PZ.rating);
   pzStats.a++;if(ok){pzStats.s++;pzStats.streak++;pzStats.best=Math.max(pzStats.best,pzStats.streak)}else pzStats.streak=0;store.set('pzstats',pzStats);
@@ -2590,7 +2635,7 @@ const ENDS=[
 {id:'philidor',n:'Philidor position (draw)',side:'b',goal:'hold',fen:'4k3/R7/7r/4PK2/8/8/8/8 b - - 0 1',lvl:'Club',how:['You are Black and must draw. Keep your rook on your 3rd rank (the 6th) so the white king can\'t come forward.','Only when the pawn steps forward to e6 does your rook drop to the 1st rank and check from behind, forever.','Keep your king on the queening square.','Hold for 20 moves or reach a draw to pass.']}
 ];
 const ES={cur:'kqk',busy:false};const ebd=Board($('#gboard'),egMove);
-function egList(){$('#glist').innerHTML=ENDS.map(e=>`<button class="ocard${e.id===ES.cur?' on':''}" data-g="${e.id}"><b>${esc(e.n)}</b><span>${esc(e.lvl)} · ${{mate:'checkmate',win:'win',hold:'draw',catch:'stop the pawn'}[e.goal]} as ${e.side==='w'?'White':'Black'}</span><em>${store.get('eg_'+e.id,0)?'✓ passed':'not passed yet'}</em></button>`).join('');
+function egList(){$('#glist').innerHTML=ENDS.map(e=>`<button class="ocard${e.id===ES.cur?' on':''}" data-g="${e.id}"><b>${esc(e.n)}</b><span>${esc(e.lvl)} · ${{mate:'checkmate',win:'win',hold:'draw',catch:'stop the pawn'}[e.goal]} as ${e.side==='w'?'White':'Black'}</span><em>${store.get('eg_'+e.id,0)?'Passed':'Not passed yet'}</em></button>`).join('');
   $$('#glist [data-g]').forEach(b=>b.addEventListener('click',()=>{ES.cur=b.dataset.g;egLoad();$('#gtrain').scrollIntoView({behavior:'smooth',block:'start'})}))}
 function egLoad(){ENG.stop();const e=ENDS.find(x=>x.id===ES.cur);ES.e=e;ES.moves=0;ES.over=false;ES.evalPov=null;$('#gstat').textContent='';ES.gen=(ES.gen||0)+1;ebd.game=new Chess(e.fen);ebd.orient=e.side;ebd.last=null;ebd.hint=null;
   $('#gname').textContent=e.n;$('#ghow').innerHTML=e.how.map(x=>`<li>${esc(x)}</li>`).join('');$('#glink').href='https://lichess.org/analysis/standard/'+e.fen.replace(/ /g,'_');
@@ -2632,7 +2677,7 @@ function mgScore(){$('#mscore').textContent=MS.max?`${MS.pts} / ${MS.max} points
 function mgTurn(){const g=MS.g;if(MS.i>=MS.toks.length){mb.interactive=false;mb.render();const p=MS.max?Math.round(MS.pts/MS.max*100):0;store.set('mg_'+g.id,Math.max(p,store.get('mg_'+g.id,0)));$('#mmsg').innerHTML+=`<br><b class="good">Game over: you scored ${p}%.</b> Replay it next week and see if you beat it.`;mgList();return}
   if(mb.game.turn()===g.side){mb.interactive=true;mb.render();return}mb.interactive=false;mb.render();const gen=MS.gen;setTimeout(()=>{if(gen!==MS.gen)return;mb.last=mb.game.move(MS.toks[MS.i]);MS.i++;mgTurn()},600)}
 async function mgMove(mv){const g=MS.g,master=MS.toks[MS.i];MS.max+=3;mb.interactive=false;
-  if(mv.san.replace(/[+#]/g,'')===master.replace(/[+#]/g,'')){MS.pts+=3;MS.i++;$('#mmsg').innerHTML=`<b class="good">✓ ${esc(mv.san)}: exactly what the master played. +3</b>`;mgScore();mgTurn();return}
+  if(mv.san.replace(/[+#]/g,'')===master.replace(/[+#]/g,'')){MS.pts+=3;MS.i++;$('#mmsg').innerHTML=`<b class="good">${esc(mv.san)}: exactly what the master played. +3</b>`;mgScore();mgTurn();return}
   const fenU=mb.game.fen();mb.game.undo();const fenB=mb.game.fen();const mm=new Chess(fenB);mm.move(master);const fenM=mm.fen();mb.render();$('#mmsg').innerHTML=`You played <b>${esc(mv.san)}</b>. Checking it with the engine…`;const gen=MS.gen;
   let pts=0,txt='';try{const [a,b]=await Promise.all([analyse(fenU,'depth 11'),analyse(fenM,'depth 11')]);if(gen!==MS.gen)return;const you=-a.cp,mas=-b.cp,d=mas-you;pts=d<=30?2:d<=100?1:0;
     txt=`Your <b>${esc(mv.san)}</b> (${fmtEv(you)}) · Master's <b>${esc(master)}</b> (${fmtEv(mas)}). ${pts===2?'Nearly as strong. +2':pts===1?'Decent, but weaker. +1':'A clear step down. Look at why the master\'s move is better. +0'}`}
@@ -2792,7 +2837,7 @@ function playNew(fen){const o=OPN(OT.op);PLAY.gen++;ENG.stop();PLAY.op=o.id;PLAY
 function bookLines(){if(PLAY.fromFen)return[];const h=ob.game.history();return OPN(OT.op).lines.filter(l=>!l.learn).map(l=>({l,t:parseLine(l.m).map(x=>x.san)})).filter(x=>x.t.length>h.length&&h.every((s,i)=>x.t[i]===s))}
 function playStatus(){const h=ob.game.history();let t;if(PLAY.fromFen)t='Playing from the training position.';else if(!h.length)t='Game start. Play your opening.';
   else{const bl=bookLines(),inb=OPN(OT.op).lines.some(l=>{const tt=parseLine(l.m).map(x=>x.san);return h.length<=tt.length&&h.every((s,i)=>tt[i]===s)});
-    if(inb)t=`<b class="good">In book ✓</b> ${esc((bl[0]||{l:{n:OPN(OT.op).name}}).l.n)}, move ${Math.ceil(h.length/2)}.`;
+    if(inb)t=`<b class="good">In book</b> ${esc((bl[0]||{l:{n:OPN(OT.op).name}}).l.n)}, move ${Math.ceil(h.length/2)}.`;
     else{if(!PLAY.out)PLAY.out={ply:h.length,san:h[h.length-1]};const mine=((PLAY.out.ply-1)%2===0?'w':'b')===PLAY.col;t=mine?`<b>You left the book</b> on move ${Math.ceil(PLAY.out.ply/2)} with ${esc(PLAY.out.san)}. Fine, if it fits the plan. Now it's a thinking game: checks, captures, threats, then improve your worst piece.`:`<b>Off-book!</b> They played ${esc(PLAY.out.san)} on move ${Math.ceil(PLAY.out.ply/2)}. Thinking time: what did it change, what did it weaken? Checks, captures, threats, then develop toward your plan.`}}
   $('#pstat').innerHTML=t}
 function playEnd(){const g=ob.game;if(!g.game_over())return false;PLAY.over=true;ob.interactive=false;ob.render();const me=PLAY.col;let r=g.in_checkmate()?(g.turn()===me?'You lost by checkmate.':'Checkmate. You won!'):'Draw.';
@@ -2815,7 +2860,7 @@ function oxList(){const o=OPN(OT.op),X=OPX[o.id],kind=OT.mode,me=myElo(),lv=lvOf
   $('#oxhead').innerHTML=kind==='tac'?`<h3>Tactics and traps in the ${esc(o.name)}</h3><p class="sub">The tricks that decide games at club level, sorted for your rating (~${me}). Find the move, then read why.</p><p><a class="btn sm" href="#puzzles" data-go='${esc(JSON.stringify(['puzzles',{theme:X.tag,diff:me<1200?'easiest':me<1600?'easier':'normal'}]))}'>Endless ${esc(o.name)} puzzles at your level</a></p>`
     :`<h3>When they go off-book</h3><p class="sub">Low-rated opponents rarely play the main line. These are the odd moves you'll actually meet. There's no line to memorise: look at the position, use the checklist, and play a good move. The engine accepts any move that's nearly as good as its best.</p><ol class="chk"><li>What does their move threaten?</li><li>What did it weaken or leave behind?</li><li>Did it break a rule (early queen, wasted move, no development)? Punish it with development and the center.</li><li>Keep your setup unless there's a tactic.</li></ol>`;
   const done=store.get('oxdone',{});
-  $('#oxlist').innerHTML=arr.map(({t,i})=>`<button class="tab${i===OX.i?' on':''}" data-x="${i}">${done[o.id+kind+i]?'✓ ':''}${esc(t.n)}${kind==='tac'?` <small>${LVN[t.lv]}${t.lv===lv?' · your level':''}</small>`:''}</button>`).join('');
+  $('#oxlist').innerHTML=arr.map(({t,i})=>`<button class="tab${i===OX.i?' on':''}${done[o.id+kind+i]?' done':''}" data-x="${i}">${esc(t.n)}${kind==='tac'?` <small>${LVN[t.lv]}${t.lv===lv?' · your level':''}</small>`:''}</button>`).join('');
   $$('#oxlist [data-x]').forEach(b=>b.addEventListener('click',()=>{OX.i=+b.dataset.x;oxList()}));oxLoad(arr.some(a=>a.i===OX.i)?OX.i:arr[0].i)}
 function oxLoad(i){const o=OPN(OT.op),t=OPX[o.id][OT.mode][i];OX.i=i;OX.t=t;OX.gen=(OX.gen||0)+1;const g=new Chess();let last=null;t.m.split(' ').forEach(s=>last=g.move(s));OX.fen=g.fen();OX.done=false;
   ob.game=g;ob.orient=o.side;ob.last=last;ob.arrow=last?last.from+last.to:null;ob.hint=null;ob.interactive=true;ob.render();
@@ -2823,11 +2868,11 @@ function oxLoad(i){const o=OPN(OT.op),t=OPX[o.id][OT.mode][i];OX.i=i;OX.t=t;OX.g
 async function judgeMove(mv){if(OX.done)return;OX.done=true;ob.interactive=false;ob.arrow=null;ob.render();const t=OX.t,fen=OX.fen,gen=OX.gen,u=uciOf(mv);$('#oxmsg').innerHTML=`You played <b>${esc(mv.san)}</b>. Checking with the engine…`;
   const recM=new Chess(fen).move(t.rec);let good=recM&&recM.san===mv.san,txt='';
   try{const [a,b]=await Promise.all([analyse(fen,'depth 12'),analyse(fen,'depth 12',{searchmoves:u})]);if(gen!==OX.gen)return;const diff=a.cp-b.cp;const bm=new Chess(fen).move(U(a.best));
-    if(!good)good=diff<=35;const ok2=!good&&diff<=90;txt=good?`<b class="good">✓ ${diff<=12||(recM&&recM.san===mv.san)?'Excellent':'Good thinking'}: ${esc(mv.san)}.</b> ${diff>12&&bm&&bm.san!==mv.san?`(The engine slightly prefers ${esc(bm.san)}.) `:''}`:ok2?`<b class="warm">${esc(mv.san)} is playable but not the most useful move.</b> Stronger: <b>${esc(recM?recM.san:bm.san)}</b>. `:`<b class="bad">${esc(mv.san)} costs you about ${(diff/100).toFixed(1)} pawns.</b> Better was <b>${esc(recM?recM.san:bm.san)}</b>${bm&&recM&&bm.san!==recM.san?` (engine: ${esc(bm.san)})`:''}. `}
-  catch(e){if(gen!==OX.gen)return;txt=good?'<b class="good">✓ That\'s the move.</b> ':`<b>The suggested move here is ${esc(recM.san)}.</b> `}
+    if(!good)good=diff<=35;const ok2=!good&&diff<=90;txt=good?`<b class="good">${diff<=12||(recM&&recM.san===mv.san)?'Excellent':'Good thinking'}: ${esc(mv.san)}.</b> ${diff>12&&bm&&bm.san!==mv.san?`(The engine slightly prefers ${esc(bm.san)}.) `:''}`:ok2?`<b class="warm">${esc(mv.san)} is playable but not the most useful move.</b> Stronger: <b>${esc(recM?recM.san:bm.san)}</b>. `:`<b class="bad">${esc(mv.san)} costs you about ${(diff/100).toFixed(1)} pawns.</b> Better was <b>${esc(recM?recM.san:bm.san)}</b>${bm&&recM&&bm.san!==recM.san?` (engine: ${esc(bm.san)})`:''}. `}
+  catch(e){if(gen!==OX.gen)return;txt=good?'<b class="good">That\'s the move.</b> ':`<b>The suggested move here is ${esc(recM.san)}.</b> `}
   txt+=esc(t.why);if(good){addXP(10,'ox');const d=store.get('oxdone',{});d[OT.op+OT.mode+OX.i]=1;store.set('oxdone',d)}
   $('#oxmsg').innerHTML=txt;$('#oxafter').hidden=false;if(good){oxListMarks()}}
-function oxListMarks(){const d=store.get('oxdone',{});$$('#oxlist [data-x]').forEach(b=>{const i=+b.dataset.x;if(d[OT.op+OT.mode+i]&&!b.textContent.startsWith('✓'))b.insertAdjacentText('afterbegin','✓ ')})}
+function oxListMarks(){const d=store.get('oxdone',{});$$('#oxlist [data-x]').forEach(b=>{const i=+b.dataset.x;if(d[OT.op+OT.mode+i])b.classList.add('done')})}
 $('#oxretry').addEventListener('click',()=>oxLoad(OX.i));
 $('#oxnext').addEventListener('click',()=>{const n=OPX[OT.op][OT.mode].length;OX.i=(OX.i+1)%n;oxList()});
 $('#oxplay').addEventListener('click',()=>{const fen=ob.game.fen();OT.mode='play';$$('#omode button').forEach(b=>b.classList.toggle('on',b.dataset.m==='play'));$('#olearn').hidden=true;$('#ox').hidden=true;$('#oplay').hidden=false;
@@ -2868,7 +2913,7 @@ const BADGES=[
  tier('game_1','First Game','Finish a game vs the bot','game',1,'b'),tier('botwin','Beat the Bot','Win a game in the Play tab','botwin',1,'s'),tier('botwin_5','Bot Bully','Win 5 games in the Play tab','botwin',5,'g'),
  ['level_5','Level 5','Reach level 5',()=>level()>=5,()=>[Math.min(level(),5),5],'s'],['level_10','Level 10','Reach level 10',()=>level()>=10,()=>[Math.min(level(),10),10],'g']];
 const MEDAL={b:['#c98a52','#8a5a2f'],s:['#c9d2da','#7d8a96'],g:['#f2c94c','#b07c12']};
-const medal=(t,on,sz=44)=>{const [a,b]=on?MEDAL[t]:['#d7d0c6','#a99f93'];return `<svg width="${sz}" height="${sz}" viewBox="0 0 44 44" aria-hidden="true"><path d="M14 2h6l3 12h-6zM30 2h-6l-3 12h6z" fill="${on?'#c63d24':'#bdb4a8'}"/><circle cx="22" cy="27" r="14" fill="${b}"/><circle cx="22" cy="27" r="11" fill="${a}"/><path d="M22 20l2.1 4.3 4.7.7-3.4 3.3.8 4.7-4.2-2.2-4.2 2.2.8-4.7-3.4-3.3 4.7-.7z" fill="${on?'#fff':'#eee8'}"/></svg>`};
+const medal=(t,on,sz=44,nm='')=>{const [a]=on?MEDAL[t]:['#e7e1d8'];const dg=(nm||'').match(/\d+/);const ini=dg?dg[0]:(nm||'').split(/[\s-]+/).filter(w=>w&&!/^(of|the|a|an|on)$/i.test(w)).map(w=>w[0]).join('').slice(0,2).toUpperCase();return `<span class="bdg${on?' on':''}" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.34)}px;${on?`background:${a};`:''}" aria-hidden="true">${esc(ini)}</span>`};
 const today=()=>todayStr();
 function addXP(n,kind){const lv0=level(),d=today(),before=PR.dayxp[d]||0;PR.xp+=n;if(kind)PR.c[kind]=(PR.c[kind]||0)+1;PR.dayxp[d]=before+n;
   const keys=Object.keys(PR.dayxp).sort();if(keys.length>60)keys.slice(0,keys.length-60).forEach(k=>delete PR.dayxp[k]);
@@ -2879,29 +2924,29 @@ function addXP(n,kind){const lv0=level(),d=today(),before=PR.dayxp[d]||0;PR.xp+=
   store.set('prog',PR);renderChip();queue.forEach((q,i)=>setTimeout(()=>celebrate(...q),i*2600))}
 function floatXP(n){const c=$('#chip');if(!c)return;const f=document.createElement('span');f.className='xpfloat';f.textContent='+'+n+' XP';c.appendChild(f);setTimeout(()=>f.remove(),1200)}
 function ring(p,sz=34){const r=13,C=2*Math.PI*r;return `<svg width="${sz}" height="${sz}" viewBox="0 0 34 34" class="ring"><circle cx="17" cy="17" r="${r}" class="rb"/><circle cx="17" cy="17" r="${r}" class="rf" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.min(1,p))}" transform="rotate(-90 17 17)"/></svg>`}
-const FLAME='<svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 0c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3C6 6 7 3 8 0z" fill="#ff8a3d"/><path d="M8 9c.6 1.6 2.4 2.4 2.4 4.6a2.4 2.4 0 0 1-4.8 0c0-1.3.8-2 1.4-2.6C7.2 12 8 10.6 8 9z" fill="#ffd166"/></svg>';
+const FLAME_OLD='<svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 0c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3C6 6 7 3 8 0z" fill="#ff8a3d"/><path d="M8 9c.6 1.6 2.4 2.4 2.4 4.6a2.4 2.4 0 0 1-4.8 0c0-1.3.8-2 1.4-2.6C7.2 12 8 10.6 8 9z" fill="#ffd166"/></svg>';
 function renderChip(){const s=streak(),L=level(),lo=lvlXP(L),hi=lvlXP(L+1),dx=PR.dayxp[today()]||0;
-  $('#chip').innerHTML=`<a href="#badges" class="hc" title="${s} day streak">${FLAME}<b>${s}</b></a><a href="#badges" class="hc" title="Today: ${dx} / ${PR.goal} XP">${ring(dx/PR.goal,26)}<span>${Math.min(dx,PR.goal)}/${PR.goal}</span></a><a href="#badges" class="hc lv" title="${PR.xp} XP · next level at ${hi}"><span class="lvn">Lv ${L}</span><span class="xpb"><i style="width:${(PR.xp-lo)/(hi-lo)*100}%"></i></span></a>`;
+  $('#chip').innerHTML=`<a href="#badges" class="hc" title="${PR.xp} XP total · next level at ${hi} XP · today ${dx}/${PR.goal} XP"><span class="lvn">Level ${L}</span><span class="xpb"><i style="width:${(PR.xp-lo)/(hi-lo)*100}%"></i></span><span class="hsep"></span><span>${s} day streak</span></a>`;
   if(location.hash===''||location.hash==='#analyze')renderToday();if(location.hash==='#badges')renderBadges()}
 function toast(h){const t=$('#toast');t.innerHTML=h;t.hidden=false;clearTimeout(t._t);t._t=setTimeout(()=>t.hidden=true,3500)}
-function celebrate(title,sub,col){const el=$('#cele');el.innerHTML=`<div class="celec">${col?medal(col,true,84):'<div class="bigstar">★</div>'}<h2>${esc(title)}</h2><p>${sub}</p><button class="btn">Nice!</button></div><canvas></canvas>`;el.hidden=false;
+function celebrate(title,sub,col){const el=$('#cele');el.innerHTML=`<div class="celec">${col?medal(col,true,84,title.replace(/^.*?:\s*/,'')):`<span class="bdg on lvl" style="width:84px;height:84px;font-size:30px">${level()}</span>`}<h2>${esc(title)}</h2><p>${sub}</p><button class="btn">Continue</button></div><canvas></canvas>`;el.hidden=false;
   const close=()=>{el.hidden=true;el.innerHTML=''};el.querySelector('button').addEventListener('click',close);el.addEventListener('click',e=>{if(e.target===el)close()},{once:true});clearTimeout(el._t);el._t=setTimeout(close,4500);
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cv=el.querySelector('canvas'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;const C=['#c63d24','#f2c94c','#5fa84a','#5b8bb0','#f0d9b5','#ff8a3d'];
   const P=Array.from({length:140},()=>({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*12-4,s:4+Math.random()*6,c:C[Math.floor(Math.random()*C.length)],r:Math.random()*6}));let t0=performance.now();
   const step=t=>{if(el.hidden)return;x.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.vx*=.99;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(t-t0<2200)requestAnimationFrame(step);else x.clearRect(0,0,cv.width,cv.height)};requestAnimationFrame(step)}
 function renderBadges(){const el=$('#badgeout');if(!el)return;const L=level(),lo=lvlXP(L),hi=lvlXP(L+1),dx=PR.dayxp[today()]||0;const wk=Object.entries(PR.dayxp).filter(([k])=>Date.now()-new Date(k+'T12:00').getTime()<7*864e5).reduce((a,[,v])=>a+v,0);
   el.innerHTML=`<div class="pstats"><div><span>Level</span><b>${L}</b><em>${esc(lvlName(L))}</em><span class="xpb big"><i style="width:${(PR.xp-lo)/(hi-lo)*100}%"></i></span><em>${PR.xp} / ${hi} XP</em></div>
-   <div><span>Streak</span><b>${FLAME} ${streak()}</b><em>days in a row</em></div><div><span>Today</span>${ring(dx/PR.goal,64)}<em>${dx} / ${PR.goal} XP goal</em></div><div><span>This week</span><b>${wk}</b><em>XP earned</em></div><div><span>Badges</span><b>${BADGES.filter(b=>PR.badges.includes(b[0])).length}/${BADGES.length}</b><em>collected</em></div></div>
+   <div><span>Streak</span><b> ${streak()}</b><em>days in a row</em></div><div><span>Today</span>${ring(dx/PR.goal,64)}<em>${dx} / ${PR.goal} XP goal</em></div><div><span>This week</span><b>${wk}</b><em>XP earned</em></div><div><span>Badges</span><b>${BADGES.filter(b=>PR.badges.includes(b[0])).length}/${BADGES.length}</b><em>collected</em></div></div>
    <p class="ctl" style="margin:16px 0"><label>Daily XP goal <select id="goalsel">${[[30,'Casual · 30 XP'],[50,'Regular · 50 XP'],[100,'Serious · 100 XP'],[200,'Intense · 200 XP']].map(([v,l])=>`<option value="${v}"${v===PR.goal?' selected':''}>${l}</option>`).join('')}</select></label></p>
-   <div class="bgrid">${BADGES.map(([id,n,dsc,t,pf,col])=>{const on=PR.badges.includes(id),[c,g]=pf(PR.c);return `<div class="bcard${on?' on':''}">${medal(col,on)}<div><b>${esc(n)}</b><span>${esc(dsc)}</span>${on?`<em>Unlocked ${esc(PR.got[id]||'')}</em>`:`<span class="xpb"><i style="width:${c/g*100}%"></i></span><em>${c} / ${g}</em>`}</div></div>`}).join('')}</div>
+   <div class="bgrid">${BADGES.map(([id,n,dsc,t,pf,col])=>{const on=PR.badges.includes(id),[c,g]=pf(PR.c);return `<div class="bcard${on?' on':''}">${medal(col,on,44,n)}<div><b>${esc(n)}</b><span>${esc(dsc)}</span>${on?`<em>Unlocked ${esc(PR.got[id]||'')}</em>`:`<span class="xpb"><i style="width:${c/g*100}%"></i></span><em>${c} / ${g}</em>`}</div></div>`}).join('')}</div>
    <h3 class="h3b">How to earn XP</h3><p class="sub">Puzzle solved +10 · "Is it safe?" +5 · training step +20 · full session +30 · endgame passed +50 · opening line mastered +30 · game reviewed +25 · game vs bot +15 (win +25) · position evaluated +5 to +17.</p>`;
   $('#goalsel').addEventListener('change',e=>{PR.goal=+e.target.value;store.set('prog',PR);renderChip()})}
 document.addEventListener('click',e=>{const mo=$('#nav .more');if(mo&&mo.open&&!mo.contains(e.target))mo.open=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const mo=$('#nav .more');if(mo)mo.open=false}});
 
 /* ---------- navigation: beginner / full ---------- */
-const NAV={simple:[['analyze','Home'],['plan','Train today'],['basics','Basics'],['puzzles','Puzzles'],['play','Play'],['review','Review']],simpleMore:[['badges','Badges & progress'],['openings','Openings'],['endgames','Endgames'],['middlegame','Middlegame'],['evaluate','Evaluate'],['library','Library']],
- full:[['analyze','Analyze'],['plan','Training plan'],['puzzles','Puzzles'],['play','Play'],['review','Review'],['openings','Openings'],['endgames','Endgames']],fullMore:[['badges','Badges & progress'],['basics','Basics'],['middlegame','Middlegame'],['evaluate','Evaluate'],['library','Library']]};
+const NAV={simple:[['analyze','Home'],['plan','Train today'],['basics','Basics'],['puzzles','Puzzles'],['play','Play'],['review','Review']],simpleMore:[['badges','Badges & progress'],['openings','Openings'],['endgames','Endgames'],['middlegame','Middlegame'],['evaluate','Evaluate'],['library','Library'],['extension','Chrome extension']],
+ full:[['analyze','Analyze'],['plan','Training plan'],['puzzles','Puzzles'],['play','Play'],['review','Review'],['openings','Openings'],['endgames','Endgames']],fullMore:[['badges','Badges & progress'],['basics','Basics'],['middlegame','Middlegame'],['evaluate','Evaluate'],['library','Library'],['extension','Chrome extension']]};
 const navMode=()=>store.get('mode',null)||(myElo()<900?'simple':'full');
 function renderNav(){const m=navMode(),a=NAV[m],b=NAV[m+'More'];$('#nav').innerHTML=a.map(([h,l])=>`<a href="#${h}">${l}</a>`).join('')+`<details class="more"><summary>More</summary><div>${b.map(([h,l])=>`<a href="#${h}">${l}</a>`).join('')}<button type="button" id="navmode">${m==='simple'?'Switch to full view':'Switch to beginner view'}</button></div></details>`;
   $('#navmode').addEventListener('click',()=>{store.set('mode',m==='simple'?'full':'simple');renderNav();route()});$$('#nav .more a').forEach(x=>x.addEventListener('click',()=>$('#nav .more').open=false))}
@@ -2910,10 +2955,10 @@ function renderNav(){const m=navMode(),a=NAV[m],b=NAV[m+'More'];$('#nav').innerH
 function renderToday(){const el=$('#today');const P=buildPlan(REP);const di=(new Date().getDay()+6)%7,d=P[di];const s=streak(),L=level(),lo=lvlXP(L),hi=lvlXP(L+1),dx=PR.dayxp[today()]||0;
   const near=BADGES.filter(b=>!PR.badges.includes(b[0])).map(b=>({b,p:b[4](PR.c)})).sort((a,b2)=>b2.p[0]/b2.p[1]-a.p[0]/a.p[1]).slice(0,3);
   el.innerHTML=`<div class="wrap tday"><div><p class="kick">${['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][di]} · Level ${L} ${esc(lvlName(L))}</p><h2>${d.bl?`Today's training: ${d.bl.reduce((a,b)=>a+b.min,0)} minutes, ${d.bl.length} steps`:'Rest day today'}</h2>
-   <p>${d.bl?d.bl.map(b=>esc(b.t)).join(' → '):'Rest, or do a few puzzles for fun.'}</p>${d.bl?`<button class="btn big" id="trainnow">▶ Train today</button>`:`<a class="btn big" href="#puzzles">Do some puzzles</a>`}
+   <p>${d.bl?d.bl.map(b=>esc(b.t)).join(' → '):'Rest, or do a few puzzles for fun.'}</p>${d.bl?`<button class="btn big" id="trainnow">Start today's training</button>`:`<a class="btn big" href="#puzzles">Do some puzzles</a>`}
    ${(()=>{const d=allDue().length;return d?`<p class="reps"><b>${d} opening line${d>1?'s':''}</b> due for review. <button class="btn sm" id="repsnow">Review now</button></p>`:''})()}<div class="lvrow"><span>Lv ${L}</span><span class="xpb big"><i style="width:${(PR.xp-lo)/(hi-lo)*100}%"></i></span><span>${PR.xp}/${hi} XP</span></div></div>
-   <div class="streak"><div class="sk"><div><b>${FLAME} ${s}</b><span>day streak</span></div><div>${ring(dx/PR.goal,58)}<span>${dx}/${PR.goal} XP today</span></div></div>
-   <p class="almost">Almost there:</p>${near.map(({b,p})=>`<a class="nb" href="#badges">${medal(b[5],false,30)}<span><b>${esc(b[1])}</b><span class="xpb"><i style="width:${p[0]/p[1]*100}%"></i></span><em>${p[0]}/${p[1]} · ${esc(b[2])}</em></span></a>`).join('')}<a href="#badges" class="allb">See all ${BADGES.length} badges →</a></div></div>`;
+   <div class="streak"><div class="sk"><div><b> ${s}</b><span>day streak</span></div><div>${ring(dx/PR.goal,58)}<span>${dx}/${PR.goal} XP today</span></div></div>
+   <p class="almost">Almost there:</p>${near.map(({b,p})=>`<a class="nb" href="#badges">${medal(b[5],false,30,b[1])}<span><b>${esc(b[1])}</b><span class="xpb"><i style="width:${p[0]/p[1]*100}%"></i></span><em>${p[0]}/${p[1]} · ${esc(b[2])}</em></span></a>`).join('')}<a href="#badges" class="allb">See all ${BADGES.length} badges</a></div></div>`;
   const b=$('#trainnow');if(b)b.addEventListener('click',()=>sesStart(di));const rn=$('#repsnow');if(rn)rn.addEventListener('click',()=>startReview(allDue()))}
 /* ---------- reset progress ---------- */
 $('#resetbtn').addEventListener('click',()=>{$('#modal').hidden=false});$('#mcancel').addEventListener('click',()=>{$('#modal').hidden=true});
@@ -3040,7 +3085,7 @@ function rvGo(i){if(!RV.fens)return;i=Math.max(0,Math.min(RV.fens.length-1,i));R
 function rvRetry(k){RV.i=k;RV.retry=k;rvb.game=new Chess(RV.fens[k]);rvb.last=k?RV.mv[k-1]:null;rvb.arrows=[];rvb.interactive=true;rvb.render();$('#rvcoach').innerHTML=`<b>Retry:</b> you played ${esc(RV.mv[k].san)} here. Find a better move. Checks, captures, threats first.`}
 function rvRetryMove(mv){const k=RV.retry;if(k===false||k==null)return;RV.retry=null;rvb.interactive=false;rvb.render();
   analyse(RV.fens[k],'depth 14',{searchmoves:uciOf(mv),prio:true}).then(r=>{const best=RV.ev[k]*(mv.color==='w'?1:-1),loss=Math.max(0,wp(best)-wp(r.cp));const bs=new Chess(RV.fens[k]).move(U(RV.best[k]));
-    $('#rvcoach').innerHTML=loss<5?`<b class="good">✓ ${esc(mv.san)} is a good move here!</b> Much better than the game.`:`<b class="bad">${esc(mv.san)} isn't it either.</b> Best was <b>${esc(bs?bs.san:'?')}</b>. <button class="btn sm ghost" id="rvtry">Try again</button>`;const tb=$('#rvtry');if(tb)tb.addEventListener('click',()=>rvRetry(k));if(loss<5)addXP(10,'ox')}).catch(()=>{})}
+    $('#rvcoach').innerHTML=loss<5?`<b class="good">${esc(mv.san)} is a good move here!</b> Much better than the game.`:`<b class="bad">${esc(mv.san)} isn't it either.</b> Best was <b>${esc(bs?bs.san:'?')}</b>. <button class="btn sm ghost" id="rvtry">Try again</button>`;const tb=$('#rvtry');if(tb)tb.addEventListener('click',()=>rvRetry(k));if(loss<5)addXP(10,'ox')}).catch(()=>{})}
 $('#rvfirst').addEventListener('click',()=>rvGo(0));$('#rvprev').addEventListener('click',()=>rvGo(RV.i-1));$('#rvnext').addEventListener('click',()=>rvGo(RV.i+1));$('#rvlast').addEventListener('click',()=>rvGo(RV.fens.length-1));
 $('#rvback').addEventListener('click',()=>{RV.gen++;$('#rvpick').hidden=false;$('#rvmain').hidden=true;rvPick()});
 $('#rvlichess').addEventListener('click',e=>{if(!RV.mv)return;e.currentTarget.href='https://lichess.org/analysis/pgn/'+encodeURIComponent(RV.mv.map(m=>m.san).join(' '))});
@@ -3073,7 +3118,7 @@ function srsDone(op,li,mist){const k=sk(op,li),s=SRS[k];const ok=mist===0;
 const CQ={q:null,i:0,kind:null};
 function renderCourse(){const o=OPN(OT.op),c=courseStats(o),inRep=REPS().includes(o.id);const q=CQ.q&&CQ.op===o.id;
   $('#ocourse').innerHTML=`<div class="cbar"><div class="cprog"><span class="bar"><i style="width:${c.total?c.learned/c.total*100:0}%"></i></span><em><b>${c.learned}/${c.total}</b> lines learned · <b>${c.due}</b> due for review · ${c.mastered} mastered</em></div>
-   <div class="octl">${c.next!=null?`<button class="btn sm" id="clearn">Learn next line</button>`:'<span class="mut">All lines learned!</span>'}${c.due?`<button class="btn sm" id="creview">Review ${c.due} due</button>`:''}<button class="btn sm ghost" id="crep">${inRep?'✓ In my repertoire':'+ Add to my repertoire'}</button></div>
+   <div class="octl">${c.next!=null?`<button class="btn sm" id="clearn">Learn next line</button>`:'<span class="mut">All lines learned!</span>'}${c.due?`<button class="btn sm" id="creview">Review ${c.due} due</button>`:''}<button class="btn sm ghost" id="crep">${inRep?'In my repertoire':'Add to my repertoire'}</button></div>
    ${q?`<p class="qinfo">${CQ.kind==='review'?'Review':'Learning'}: line ${CQ.i+1} of ${CQ.q.length}</p>`:''}</div>`;
   const L=$('#clearn');if(L)L.addEventListener('click',()=>{CQ.q=null;OT.li=c.next;OT.mode='learn';OT.learnNew=true;loadLine();$('#ocom').insertAdjacentHTML('beforeend','<br><b>New line.</b> Step through it with Next →. When you reach the end, press <b>Practice it</b>.')});
   const R=$('#creview');if(R)R.addEventListener('click',()=>startReview(drillIdx(o).filter(i=>{const s=SRS[sk(o.id,i)];return s&&s.due<=todayStr()}).map(i=>({op:o.id,li:i}))));
@@ -3087,7 +3132,7 @@ function afterLine(o,mist){if(OT.learnNew&&OT.mode==='drill'){OT.learnNew=false;
   if(!OT.learnNew&&SRS[sk(o.id,OT.li)]===undefined&&mist===0){srsDone(o.id,OT.li,0);renderCourse()}}
 
 /* ---------- routing ---------- */
-const VIEWS=['analyze','plan','badges','basics','puzzles','play','review','openings','middlegame','endgames','evaluate','library'];
+const VIEWS=['analyze','plan','badges','basics','puzzles','play','review','openings','middlegame','endgames','evaluate','library','extension'];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'analyze';$$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));const mo=$('#nav .more');if(mo)mo.classList.toggle('on',!!mo.querySelector('a.on'));if(v==='analyze')renderToday();if(v==='badges')renderBadges();if(v==='basics'&&!SF.q)newSafe();if(v==='play'&&!GP.started)gpNew();if(v==='review'&&!RV.fens&&!RV.loading)rvPick();if(v==='puzzles')themeDesc();
   if(v==='plan')renderPlan();if(v==='openings'){renderOpList();loadLine()}if(v==='evaluate'&&(!EV||!EV.fen))newEval(EV&&EV.gi!=null?EV.gi:undefined);if(v==='puzzles'){$('#ptheme').value=PZ.theme;$('#pdiff').value=PZ.diff;pzSide();if(PZ.fresh||!PZ.cur){PZ.fresh=0;nextPuzzle()}}if(v==='endgames'&&(!ES.e||ES.e.id!==ES.cur))egLoad();if(v==='middlegame'&&(!MS.g||MS.g.id!==MS.cur))mgLoad();eng();if(v==='library'){if(REP)$('#ltier').value=grp(REP.tier);renderLib()}window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
@@ -3103,12 +3148,12 @@ renderNav();renderChip();sesRender();route();rvFromQuery();
 const SB_URL='https://iqvsfigvwotyfqulabxi.supabase.co',SB_KEY='sb_publishable_34CtolPFmPt617H5j3xXDw_n-tl8pHq';
 const SKIP=['evals','session','synced'];
 const hdr=document.getElementById('chip');if(!hdr)return;
-const css=document.createElement('style');css.textContent=`#acct{margin-left:6px}.hc.acct{cursor:pointer;border:0;font:600 13.5px "Public Sans",sans-serif}
+const css=document.createElement('style');css.textContent=`#acct{cursor:pointer;background:transparent;color:#f6ecdf;border:1px solid #ffffff40;border-radius:8px;font:600 14px "Public Sans",sans-serif;padding:0 14px;min-height:36px}#acct:hover{background:#ffffff14}
 #acm{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;z-index:80;padding:16px}#acm[hidden]{display:none!important}
 #acm>div{background:#fffaf2;color:#2b2118;border-radius:16px;padding:22px;max-width:420px;width:100%;box-shadow:0 20px 50px #0007}
 #acm h3{margin:0 0 6px}#acm p{margin:6px 0 12px;line-height:1.45}#acm input{width:100%;box-sizing:border-box;font:16px "Public Sans",sans-serif;padding:12px;border-radius:10px;border:1.5px solid #cbb9a3;margin-bottom:10px}
 #acm .row{display:flex;gap:8px;flex-wrap:wrap}#acmsg{font-size:14px;color:#6b5847;min-height:18px}`;document.head.appendChild(css);
-const b=document.createElement('button');b.className='hc acct';b.id='acct';b.type='button';b.textContent='☁ Save progress';hdr.parentNode.insertBefore(b,hdr.nextSibling);
+const b=document.createElement('button');b.className='acct';b.id='acct';b.type='button';b.textContent='Sign in';hdr.parentNode.insertBefore(b,hdr.nextSibling);
 const m=document.createElement('div');m.id='acm';m.hidden=true;m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
 m.innerHTML=`<div><h3 id="acth">Save your progress</h3><div id="acout"><p>Free account. Your XP, streak, badges, puzzle rating and opening reps follow you to any device. We only store your email and your training progress.</p>
 <input id="acmail" type="email" autocomplete="email" placeholder="you@email.com" aria-label="Email"><div class="row"><button class="btn" id="acgo">Email me a sign-in link</button><button class="btn ghost" id="acx">Not now</button></div></div>
@@ -3123,7 +3168,7 @@ let sb=null,user=null,pushT=null,busy=false;
 function load(cb){if(window.supabase)return cb();const s=document.createElement('script');s.src='supabase.js';s.onload=cb;s.onerror=()=>{b.hidden=true};document.head.appendChild(s)}
 function snap(){const d={};for(const k of Object.keys(localStorage)){if(!k.startsWith('r2r_'))continue;const n=k.slice(4);if(SKIP.includes(n))continue;d[n]=localStorage.getItem(k)}return d}
 function xpOf(d){try{return JSON.parse(d.prog||'{}').xp||0}catch(e){return 0}}
-function render(){const on=!!user;$('#acout').hidden=on;$('#acin').hidden=!on;$('#acth').textContent=on?'Your account':'Save your progress';if(on)$('#acwho').textContent='Signed in as '+user.email+'. Progress saves to the cloud automatically.';b.textContent=on?'☁ Saved':'☁ Save progress'}
+function render(){const on=!!user;$('#acout').hidden=on;$('#acin').hidden=!on;$('#acth').textContent=on?'Your account':'Save your progress';if(on)$('#acwho').textContent='Signed in as '+user.email+'. Progress saves to the cloud automatically.';b.textContent=on?'Account':'Sign in'}
 async function push(){if(!user||busy)return;busy=true;try{const {error}=await sb.from('progress').upsert({user_id:user.id,data:snap(),updated_at:new Date().toISOString()});if(!error)localStorage.setItem('r2r_synced',JSON.stringify(Date.now()));else console.warn('sync',error.message)}finally{busy=false}}
 async function pull(){const {data,error}=await sb.from('progress').select('data,updated_at').eq('user_id',user.id).maybeSingle();if(error){console.warn(error.message);return}
  const local=snap();if(data&&data.data&&xpOf(data.data)>xpOf(local)){for(const k of Object.keys(localStorage))if(k.startsWith('r2r_')&&!SKIP.includes(k.slice(4)))localStorage.removeItem(k);
@@ -3136,7 +3181,7 @@ load(async()=>{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSessi
  sb.auth.onAuthStateChange(async(ev,s)=>{const was=user;user=s?s.user:null;render();if(user&&!was&&(ev==='SIGNED_IN'||ev==='INITIAL_SESSION')){await pull();if(first&&ev==='SIGNED_IN')open(),msg('Signed in! Your progress is now saved.')}});
  $('#acgo').onclick=async()=>{const e=$('#acmail').value.trim();if(!/^\S+@\S+\.\S+$/.test(e))return msg('Enter a valid email.');$('#acgo').disabled=true;msg('Sending…');
   const {error}=await sb.auth.signInWithOtp({email:e,options:{emailRedirectTo:location.origin+location.pathname}});$('#acgo').disabled=false;msg(error?('Could not send: '+error.message):'Check your email and tap the link. You can close this.')};
- $('#acsync').onclick=async()=>{msg('Saving…');await push();msg('Saved ✓')};
+ $('#acsync').onclick=async()=>{msg('Saving…');await push();msg('Saved.')};
  $('#acout2').onclick=async()=>{await push();await sb.auth.signOut();user=null;render();msg('Signed out. Your progress is still in this browser.')};
 });
 })();
