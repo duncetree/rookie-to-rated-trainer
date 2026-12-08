@@ -243,7 +243,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <div id="sesdone" hidden>Session complete. Nice work!</div>
 <style>footer{background:var(--wal2);color:#cdbba7;font-size:13.5px}footer a{color:#f0d9b5}footer p{margin:4px 0;max-width:90ch}</style>
 <footer class="band"><div class="wrap"><p><b style="color:#fff">Rookie to Rated Trainer</b> is free, with no account and no ads. Your games and progress stay in your own browser.</p>
-<p>Game data comes from the public Chess.com and Lichess APIs; not affiliated with either. Puzzles from the Lichess puzzle database (CC0). Engine: Stockfish.js (GPL). Chess pieces "cburnett" by Colin M.L. Burnett, CC BY-SA 3.0. Move rules by chess.js (BSD).</p><p><button type="button" id="resetbtn" style="background:none;border:0;color:#f0d9b5;text-decoration:underline;cursor:pointer;font:inherit;padding:0">Reset my progress</button></p></div></footer>
+<p>Game data comes from the public Chess.com and Lichess APIs; not affiliated with either. Puzzles from the Lichess puzzle database (CC0). Engine: Stockfish.js (GPL). Chess pieces "cburnett" by Colin M.L. Burnett, CC BY-SA 3.0. Move rules by chess.js (BSD). <a href="privacy.html" style="color:#f0d9b5">Privacy policy</a>.</p><p><button type="button" id="resetbtn" style="background:none;border:0;color:#f0d9b5;text-decoration:underline;cursor:pointer;font:inherit;padding:0">Reset my progress</button></p></div></footer>
 <script>
 /*
  * Copyright (c) 2020, Jeff Hlywa (jhlywa@gmail.com)
@@ -3096,6 +3096,50 @@ const hb=Board($('#hboard'));hb.render();const demo=parseLine(OPENINGS[1].lines[
 if(reduce){demo.forEach(t=>hb.last=hb.game.move(t.san));hb.render()}else{const tick=()=>{if(di>=demo.length){setTimeout(()=>{hb.game=new Chess();hb.last=null;di=0;hb.render();setTimeout(tick,900)},3500);return}hb.last=hb.game.move(demo[di++].san);hb.render();setTimeout(tick,900)};setTimeout(tick,900)}
 renderNav();renderChip();sesRender();route();rvFromQuery();
 }
+
+</script><script>
+/* Accounts + cloud save (Supabase). Progress stays in localStorage; when signed in it is mirrored to the cloud. */
+(function(){
+const SB_URL='https://iqvsfigvwotyfqulabxi.supabase.co',SB_KEY='sb_publishable_34CtolPFmPt617H5j3xXDw_n-tl8pHq';
+const SKIP=['evals','session','synced'];
+const hdr=document.getElementById('chip');if(!hdr)return;
+const css=document.createElement('style');css.textContent=`#acct{margin-left:6px}.hc.acct{cursor:pointer;border:0;font:600 13.5px "Public Sans",sans-serif}
+#acm{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;z-index:80;padding:16px}#acm[hidden]{display:none!important}
+#acm>div{background:#fffaf2;color:#2b2118;border-radius:16px;padding:22px;max-width:420px;width:100%;box-shadow:0 20px 50px #0007}
+#acm h3{margin:0 0 6px}#acm p{margin:6px 0 12px;line-height:1.45}#acm input{width:100%;box-sizing:border-box;font:16px "Public Sans",sans-serif;padding:12px;border-radius:10px;border:1.5px solid #cbb9a3;margin-bottom:10px}
+#acm .row{display:flex;gap:8px;flex-wrap:wrap}#acmsg{font-size:14px;color:#6b5847;min-height:18px}`;document.head.appendChild(css);
+const b=document.createElement('button');b.className='hc acct';b.id='acct';b.type='button';b.textContent='☁ Save progress';hdr.parentNode.insertBefore(b,hdr.nextSibling);
+const m=document.createElement('div');m.id='acm';m.hidden=true;m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+m.innerHTML=`<div><h3 id="acth">Save your progress</h3><div id="acout"><p>Free account. Your XP, streak, badges, puzzle rating and opening reps follow you to any device. We only store your email and your training progress.</p>
+<input id="acmail" type="email" autocomplete="email" placeholder="you@email.com" aria-label="Email"><div class="row"><button class="btn" id="acgo">Email me a sign-in link</button><button class="btn ghost" id="acx">Not now</button></div></div>
+<div id="acin" hidden><p id="acwho"></p><div class="row"><button class="btn" id="acsync">Sync now</button><button class="btn ghost" id="acout2">Sign out</button><button class="btn ghost" id="acx2">Close</button></div></div>
+<p id="acmsg" role="status"></p><p style="font-size:12.5px;color:#7d6a58">See our <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</p></div>`;
+document.body.appendChild(m);
+const $=s=>document.getElementById(s.slice(1)),msg=t=>{$('#acmsg').textContent=t};
+const open=()=>{m.hidden=false;msg('');render()},close=()=>{m.hidden=true};
+b.onclick=open;$('#acx').onclick=close;$('#acx2').onclick=close;m.addEventListener('click',e=>{if(e.target===m)close()});
+if(SB_URL.startsWith('__')){b.hidden=true;return}
+let sb=null,user=null,pushT=null,busy=false;
+function load(cb){if(window.supabase)return cb();const s=document.createElement('script');s.src='supabase.js';s.onload=cb;s.onerror=()=>{b.hidden=true};document.head.appendChild(s)}
+function snap(){const d={};for(const k of Object.keys(localStorage)){if(!k.startsWith('r2r_'))continue;const n=k.slice(4);if(SKIP.includes(n))continue;d[n]=localStorage.getItem(k)}return d}
+function xpOf(d){try{return JSON.parse(d.prog||'{}').xp||0}catch(e){return 0}}
+function render(){const on=!!user;$('#acout').hidden=on;$('#acin').hidden=!on;$('#acth').textContent=on?'Your account':'Save your progress';if(on)$('#acwho').textContent='Signed in as '+user.email+'. Progress saves to the cloud automatically.';b.textContent=on?'☁ Saved':'☁ Save progress'}
+async function push(){if(!user||busy)return;busy=true;try{const {error}=await sb.from('progress').upsert({user_id:user.id,data:snap(),updated_at:new Date().toISOString()});if(!error)localStorage.setItem('r2r_synced',JSON.stringify(Date.now()));else console.warn('sync',error.message)}finally{busy=false}}
+async function pull(){const {data,error}=await sb.from('progress').select('data,updated_at').eq('user_id',user.id).maybeSingle();if(error){console.warn(error.message);return}
+ const local=snap();if(data&&data.data&&xpOf(data.data)>xpOf(local)){for(const k of Object.keys(localStorage))if(k.startsWith('r2r_')&&!SKIP.includes(k.slice(4)))localStorage.removeItem(k);
+  for(const [k,v] of Object.entries(data.data))localStorage.setItem('r2r_'+k,v);localStorage.setItem('r2r_synced',JSON.stringify(Date.now()));location.reload();return}
+ await push()}
+const orig=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){orig.call(this,k,v);if(user&&this===localStorage&&String(k).startsWith('r2r_')&&k!=='r2r_synced'){clearTimeout(pushT);pushT=setTimeout(push,8000)}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&pushT){clearTimeout(pushT);pushT=null;push()}});
+load(async()=>{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,detectSessionInUrl:true,flowType:'implicit'}});
+ const first=!localStorage.getItem('r2r_synced');
+ sb.auth.onAuthStateChange(async(ev,s)=>{const was=user;user=s?s.user:null;render();if(user&&!was&&(ev==='SIGNED_IN'||ev==='INITIAL_SESSION')){await pull();if(first&&ev==='SIGNED_IN')open(),msg('Signed in! Your progress is now saved.')}});
+ $('#acgo').onclick=async()=>{const e=$('#acmail').value.trim();if(!/^\S+@\S+\.\S+$/.test(e))return msg('Enter a valid email.');$('#acgo').disabled=true;msg('Sending…');
+  const {error}=await sb.auth.signInWithOtp({email:e,options:{emailRedirectTo:location.origin+location.pathname}});$('#acgo').disabled=false;msg(error?('Could not send: '+error.message):'Check your email and tap the link. You can close this.')};
+ $('#acsync').onclick=async()=>{msg('Saving…');await push();msg('Saved ✓')};
+ $('#acout2').onclick=async()=>{await push();await sb.auth.signOut();user=null;render();msg('Signed out. Your progress is still in this browser.')};
+});
+})();
 
 </script>
 </body>
